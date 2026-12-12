@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   plugins: [vue()],
+  build: { copyPublicDir: false },
   server: {
     host: '127.0.0.1',
     port: 5173,

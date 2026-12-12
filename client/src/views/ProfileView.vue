@@ -1,6 +1,7 @@
 <script setup>
 import { inject, reactive, ref } from 'vue'
 import { Save } from '@lucide/vue'
+import PhotoSettings from '../components/PhotoSettings.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import { api } from '../services/api.js'
 import { session } from '../services/session.js'
@@ -39,6 +40,18 @@ async function save() {
   <div class="dashboard-heading">
     <h1>My profile</h1>
     <p>Update your personal information.</p>
+  </div>
+  <PhotoSettings />
+  <div class="profile-verified">
+    <strong>Email status</strong>
+    <span>{{
+      data.user.emailVerified ? 'Verified' : 'Awaiting verification'
+    }}</span><RouterLink
+      v-if="!data.user.emailVerified"
+      class="text-link"
+      to="/verify-email"
+      >Verify email</RouterLink
+    >
   </div>
   <form
     class="detail-panel surface stack-form profile-form"

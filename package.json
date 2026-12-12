@@ -1,33 +1,36 @@
 {
   "name": "supconnect",
-  "version": "1.2.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "node dev.mjs",
     "dev:client": "vite --config client/vite.config.js",
     "dev:server": "node --watch server/index.js",
-    "build": "vite build --config client/vite.config.js",
-    "start": "node server/index.js",
-    "test": "node --test test/api.test.js",
+    "build": "vite build --config client/vite.config.js && node scripts/build-release.mjs",
+    "start": "node release/server.mjs",
+    "test": "node --test test/api.test.js test/community.test.js",
     "test:ui": "npm run build && node test/ui.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "mailbox": "node scripts/mailbox.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource/poppins": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
     "@lucide/vue": "^1.72.0",
     "compression": "^1.8.2",
     "express": "^5.1.0",
+    "nodemailer": "^10.6.1",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
+    "esbuild": "0.28.2",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "vite": "^7.0.0"

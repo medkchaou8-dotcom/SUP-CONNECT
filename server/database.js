@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { extendCommunity, seedOfficers } from './community.js'
 import { seed } from './seed.js'
 
 export function openDatabase(path, includeDemo = true) {
@@ -36,6 +37,12 @@ export function openDatabase(path, includeDemo = true) {
       status TEXT NOT NULL DEFAULT 'registered' CHECK (status IN ('registered', 'attended', 'absent')),
       PRIMARY KEY (user_id, event_id)
     );
+    CREATE TABLE IF NOT EXISTS saved_events (
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+      PRIMARY KEY (user_id, event_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_saved_by_event ON saved_events(event_id);
     CREATE TABLE IF NOT EXISTS sessions (
       token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires_at INTEGER NOT NULL
     );
@@ -54,7 +61,9 @@ export function openDatabase(path, includeDemo = true) {
     if (!columns.some((column) => column.name === 'cover_id')) {
       db.exec('ALTER TABLE events ADD COLUMN cover_id TEXT')
     }
+    extendCommunity(db)
     if (!db.prepare('SELECT 1 FROM clubs LIMIT 1').get()) seed(db, includeDemo)
+    seedOfficers(db)
   })
   return db
 }

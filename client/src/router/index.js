@@ -12,10 +12,46 @@ export const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomeView },
     {
+      path: '/teasers',
+      name: 'teasers',
+      component: () => import('../views/TeasersView.vue'),
+      meta: { title: 'Event teasers' },
+    },
+    {
+      path: '/verify-email',
+      name: 'verify',
+      component: () => import('../views/VerifyView.vue'),
+      meta: { title: 'Verify email' },
+    },
+    {
       path: '/clubs',
       name: 'clubs',
       component: () => import('../views/ClubsView.vue'),
       meta: { title: 'Clubs' },
+    },
+    {
+      path: '/clubs/finder',
+      name: 'finder',
+      component: () => import('../views/ClubFinderView.vue'),
+      meta: { title: 'Club finder' },
+    },
+    {
+      path: '/journal',
+      name: 'journal',
+      component: () => import('../views/JournalView.vue'),
+      meta: { title: 'Campus journal' },
+    },
+    {
+      path: '/journal/stories/:slug',
+      name: 'story',
+      component: () => import('../views/StoryView.vue'),
+      meta: { title: 'Field guide' },
+    },
+    {
+      path: '/journal/films/:slug',
+      name: 'film',
+      component: () => import('../views/FilmView.vue'),
+      meta: { title: 'Screening room' },
     },
     {
       path: '/clubs/:slug',
@@ -63,6 +99,18 @@ export const router = createRouter({
           name: 'dashboard',
           component: () => import('../views/DashboardView.vue'),
           meta: { title: 'Dashboard' },
+        },
+        {
+          path: 'notifications',
+          name: 'notifications',
+          component: () => import('../views/NotificationsView.vue'),
+          meta: { title: 'Notifications' },
+        },
+        {
+          path: 'planner',
+          name: 'planner',
+          component: () => import('../views/PlannerView.vue'),
+          meta: { title: 'My planner' },
         },
         {
           path: 'profile',

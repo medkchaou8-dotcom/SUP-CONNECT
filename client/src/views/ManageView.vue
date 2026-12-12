@@ -1,7 +1,8 @@
 <script setup>
 import { computed, inject, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowUpRight, Plus, Save, UsersRound } from '@lucide/vue'
+import { Plus, Save, UsersRound } from '@lucide/vue'
+import OfficerEditor from '../components/OfficerEditor.vue'
 import EmptyState from '../components/EmptyState.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
@@ -71,6 +72,13 @@ async function saveClub() {
     dashboard.value.clubs = dashboard.value.clubs.map((item) =>
       item.id === club.id ? club : item,
     )
+    for (const list of [
+      dashboard.value.savedEvents,
+      dashboard.value.registrations,
+    ]) {
+      for (const event of list)
+        if (event.clubSlug === club.slug) event.clubName = club.name
+    }
     if (path.value !== url) return
     data.value.club = club
     setForm(club)
@@ -89,6 +97,9 @@ async function deleteEvent(event) {
   try {
     await api(`${url}/events/${event.slug}`, { method: 'DELETE' })
     dashboard.value.registrations = dashboard.value.registrations.filter(
+      (item) => item.id !== event.id,
+    )
+    dashboard.value.savedEvents = dashboard.value.savedEvents.filter(
       (item) => item.id !== event.id,
     )
     if (path.value !== url) return
@@ -114,8 +125,8 @@ async function deleteEvent(event) {
         <RouterLink
           :to="{ name: 'club', params: { slug: data.club.slug } }"
           class="text-link"
-          >View club <ArrowUpRight :size="17"
-        /></RouterLink>
+          >View club
+        </RouterLink>
       </div>
       <section class="dashboard-section">
         <div class="section-heading">
@@ -137,8 +148,8 @@ async function deleteEvent(event) {
               <RouterLink
                 :to="{ name: 'event', params: { slug: event.slug } }"
                 class="text-link"
-                >{{ event.title }} <ArrowUpRight :size="16"
-              /></RouterLink>
+                >{{ event.title }}
+              </RouterLink>
               <p>{{ fullDate(event.startsAt) }} · {{ time(event.startsAt) }}</p>
               <p>
                 {{ plural(event.capacity - event.available, 'registration') }} ·
@@ -267,6 +278,12 @@ async function deleteEvent(event) {
           </div>
         </form>
       </section>
+      <OfficerEditor
+        :key="data.club.id"
+        :officers="data.officers"
+        :slug="data.club.slug"
+        @saved="data.officers = $event"
+      />
     </template>
   </ResourceState>
 </template>

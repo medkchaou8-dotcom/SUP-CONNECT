@@ -1,6 +1,5 @@
 <script setup>
 import { computed, inject } from 'vue'
-import { ArrowRight } from '@lucide/vue'
 import EmptyState from '../components/EmptyState.vue'
 import EventRow from '../components/EventRow.vue'
 import { isUpcoming } from '../services/format.js'
@@ -22,8 +21,8 @@ const past = computed(() =>
     title="You haven’t registered for an event yet"
   >
     <RouterLink to="/events" class="button button-primary button-small"
-      >Explore events <ArrowRight :size="17"
-    /></RouterLink>
+      >Explore events
+    </RouterLink>
   </EmptyState>
   <template v-else>
     <section v-if="upcoming.length" class="dashboard-section">

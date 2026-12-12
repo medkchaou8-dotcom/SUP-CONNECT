@@ -2,13 +2,14 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  ArrowLeft,
+  ChevronLeft,
   CalendarDays,
   Check,
   Mail,
   UserPlus,
   UsersRound,
 } from '@lucide/vue'
+import OfficerList from '../components/OfficerList.vue'
 import EmptyState from '../components/EmptyState.vue'
 import EventRow from '../components/EventRow.vue'
 import FormFeedback from '../components/FormFeedback.vue'
@@ -16,6 +17,7 @@ import ResourceState from '../components/ResourceState.vue'
 import { api } from '../services/api.js'
 import PhotoGallery from '../components/PhotoGallery.vue'
 import { clubPhotos } from '../services/photos.js'
+import { stories } from '../services/editorial.js'
 import { plural } from '../services/format.js'
 import { session, loadSession } from '../services/session.js'
 import { useResource } from '../services/useResource.js'
@@ -31,6 +33,9 @@ const joined = computed(
     dashboard.data.value?.clubs.some(
       (club) => club.slug === data.value?.club.slug,
     ) ?? false,
+)
+const relatedStory = computed(() =>
+  stories.find((story) => story.club === data.value?.club.slug),
 )
 const feedback = ref('')
 const problem = ref('')
@@ -52,6 +57,10 @@ async function toggleMembership() {
     await loadSession()
     if (!session.user) {
       await router.push({ name: 'login', query: { next: route.fullPath } })
+      return
+    }
+    if (!wasJoined && !session.user.emailVerified) {
+      await router.push({ name: 'verify', query: { next: route.fullPath } })
       return
     }
     const result = await api(`/clubs/${club.slug}/membership`, {
@@ -80,7 +89,7 @@ async function toggleMembership() {
 <template>
   <div class="shell detail-page">
     <RouterLink to="/clubs" class="back-link"
-      ><ArrowLeft :size="17" /> All clubs</RouterLink
+      ><ChevronLeft :size="17" /> All clubs</RouterLink
     >
     <ResourceState :loading="loading" :error="error" @retry="refresh">
       <template v-if="data">
@@ -155,6 +164,7 @@ async function toggleMembership() {
             </section>
           </aside>
           <div class="detail-primary">
+            <OfficerList :officers="data.officers" />
             <section class="detail-panel surface">
               <h2>About the club</h2>
               <p class="multiline">{{ data.club.description }}</p>
@@ -165,6 +175,15 @@ async function toggleMembership() {
                 </li>
               </ul>
             </section>
+            <RouterLink
+              v-if="relatedStory"
+              class="journal-inline"
+              :to="'/journal/stories/' + relatedStory.slug"
+            >
+              <span class="eyebrow">From the journal</span
+              ><strong>{{ relatedStory.title }}</strong
+              ><span class="ruled-link">Read the field guide</span>
+            </RouterLink>
             <section class="detail-events">
               <div class="section-heading"><h2>Upcoming club events</h2></div>
               <div v-if="data.events.length" class="event-list">

@@ -1,7 +1,18 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ActivityPhoto from './ActivityPhoto.vue'
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  nextTick,
+  ref,
+  useId,
+  watch,
+} from 'vue'
 import {
   Camera,
+  Expand,
+  X,
   ChevronLeft,
   ChevronRight,
   MapPin,
@@ -21,6 +32,28 @@ const props = defineProps({
 const current = ref(0)
 const intended = ref(0)
 const playing = ref(false)
+const expanded = ref(false)
+const dialog = ref(null)
+const expandTrigger = ref(null)
+const titleId = useId()
+async function openSheet() {
+  stop()
+  expanded.value = true
+  await nextTick()
+  if (typeof dialog.value?.showModal === 'function') dialog.value.showModal()
+  else dialog.value?.setAttribute('open', '')
+}
+function restoreFocus() {
+  expanded.value = false
+  expandTrigger.value?.focus({ preventScroll: true })
+}
+function closeSheet() {
+  if (typeof dialog.value?.close === 'function') dialog.value.close()
+  else {
+    dialog.value?.removeAttribute('open')
+    restoreFocus()
+  }
+}
 const changed = ref(false)
 const problem = ref('')
 const photo = computed(() => props.photos[current.value] ?? props.photos[0])
@@ -145,6 +178,19 @@ onBeforeUnmount(() => {
       @touchend.passive="endSwipe"
       @touchcancel="touch = null"
     >
+      <button
+        ref="expandTrigger"
+        type="button"
+        class="photo-expand"
+        aria-label="Open photo contact sheet"
+        title="Open photo contact sheet"
+        @click="openSheet"
+      >
+        <Expand :size="17" />
+      </button>
+      <span v-if="home" class="photo-index" aria-hidden="true"
+        ><i></i>Photo journal</span
+      >
       <div
         :key="photo.id"
         class="photo-frame"
@@ -155,7 +201,7 @@ onBeforeUnmount(() => {
           :sizes="sizes"
           :priority="home"
         />
-        <img
+        <ActivityPhoto
           v-else
           :src="imagePath(photo.id)"
           :srcset="photoSrcset(photo)"
@@ -216,6 +262,59 @@ onBeforeUnmount(() => {
     >
       Photo {{ current + 1 }} of {{ photos.length }}. {{ photo.title }}.
     </p>
+    <dialog
+      ref="dialog"
+      class="photo-lightbox"
+      :aria-labelledby="titleId"
+      @close="restoreFocus"
+      @click.self="closeSheet"
+      @keydown.esc.stop="closeSheet"
+    >
+      <div v-if="expanded" class="contact-sheet">
+        <div class="sheet-top">
+          <div>
+            <p class="eyebrow">Contact sheet</p>
+            <h2 :id="titleId">{{ label }}</h2>
+          </div>
+          <button
+            class="sheet-close"
+            type="button"
+            aria-label="Close photo contact sheet"
+            autofocus
+            @click="closeSheet"
+          >
+            <X :size="21" />
+          </button>
+        </div>
+        <figure>
+          <ActivityPhoto
+            :src="imagePath(photo.id)"
+            :alt="photo.alt"
+            :width="photo.width"
+            :height="photo.height"
+          />
+          <figcaption aria-live="polite">
+            {{ current + 1 }} / {{ photos.length }} · {{ photo.title }}
+          </figcaption>
+        </figure>
+        <div class="sheet-strip" aria-label="Select a photograph">
+          <button
+            v-for="(item, index) in photos"
+            :key="item.id"
+            :aria-label="'Show ' + item.title"
+            :aria-pressed="current === index"
+            @click="step(index - intended)"
+          >
+            <ActivityPhoto
+              :src="imagePath(item.id, true)"
+              alt=""
+              width="84"
+              height="55"
+            />
+          </button>
+        </div>
+      </div>
+    </dialog>
     <p v-if="problem" role="status" class="gallery-error">{{ problem }}</p>
   </div>
 </template>

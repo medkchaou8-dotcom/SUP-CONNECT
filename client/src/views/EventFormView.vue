@@ -1,7 +1,9 @@
 <script setup>
+import ActivityPhoto from '../components/ActivityPhoto.vue'
 import { computed, inject, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft, Check, Save } from '@lucide/vue'
+import { ChevronLeft, Check, Save } from '@lucide/vue'
+import TeaserEditor from '../components/TeaserEditor.vue'
 import EmptyState from '../components/EmptyState.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
@@ -84,6 +86,9 @@ async function save() {
         ? { ...saved, registrationStatus: item.registrationStatus }
         : item,
     )
+    dashboard.value.savedEvents = dashboard.value.savedEvents.map((item) =>
+      item.id === saved.id ? saved : item,
+    )
     if (route.fullPath === fullPath)
       await router.push({ name: 'manage', params: { slug } })
   } catch (error) {
@@ -98,7 +103,7 @@ async function save() {
   <RouterLink
     :to="{ name: 'manage', params: { slug: route.params.slug } }"
     class="back-link"
-    ><ArrowLeft :size="17" /> Club management</RouterLink
+    ><ChevronLeft :size="17" /> Club management</RouterLink
   >
   <div class="dashboard-heading">
     <h1>{{ editing ? 'Edit event' : 'Create event' }}</h1>
@@ -183,7 +188,7 @@ async function save() {
               :checked="displayedCover === photo.id"
               @change="form.coverId = photo.id"
             />
-            <img
+            <ActivityPhoto
               :src="imagePath(photo.id, true)"
               alt=""
               width="126"
@@ -207,5 +212,14 @@ async function save() {
         </button>
       </div>
     </form>
+    <TeaserEditor
+      v-if="editing && event"
+      :key="event.id"
+      :event="event"
+      :path="path + '/events/' + event.slug"
+    />
+    <p v-else-if="!editing" class="upload-note">
+      After publishing, open Edit to add a video teaser.
+    </p>
   </ResourceState>
 </template>

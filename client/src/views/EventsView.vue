@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { CalendarDays, Search } from '@lucide/vue'
+import CalendarMonth from '../components/CalendarMonth.vue'
 import DirectoryHeader from '../components/DirectoryHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
 import EventRow from '../components/EventRow.vue'
@@ -9,6 +10,7 @@ import { localDateTime, plural } from '../services/format.js'
 import { useResource } from '../services/useResource.js'
 
 const { data, loading, error, refresh } = useResource('/events')
+const view = ref('agenda')
 const search = ref('')
 const club = ref('')
 const type = ref('')
@@ -42,10 +44,27 @@ function clearFilters() {
 
 <template>
   <DirectoryHeader
-    title="Upcoming events"
+    kicker="The campus programme"
+    title="Campus"
+    accent="calendar."
     description="Find your next workshop, meetup, or competition at SUP’COM."
   >
-    <CalendarDays :size="55" :stroke-width="1.35" />
+    <div class="switcher" aria-label="Calendar view">
+      <button
+        :class="{ 'is-selected': view === 'agenda' }"
+        :aria-pressed="view === 'agenda'"
+        @click="view = 'agenda'"
+      >
+        Agenda
+      </button>
+      <button
+        :class="{ 'is-selected': view === 'month' }"
+        :aria-pressed="view === 'month'"
+        @click="view = 'month'"
+      >
+        <CalendarDays :size="15" />Month
+      </button>
+    </div>
   </DirectoryHeader>
   <div class="shell directory-content">
     <form
@@ -99,7 +118,8 @@ function clearFilters() {
           Clear filters
         </button>
       </div>
-      <div v-if="events.length" class="event-list">
+      <CalendarMonth v-if="view === 'month'" :events="events" />
+      <div v-else-if="events.length" class="event-list">
         <EventRow
           v-for="event in events"
           :key="event.id"

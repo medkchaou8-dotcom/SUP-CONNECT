@@ -5,6 +5,8 @@ export const session = reactive({
   user: null,
   demoAccounts: false,
   ready: false,
+  mailMode: '',
+  delivery: '',
 })
 let sessionRequest
 
@@ -21,7 +23,9 @@ export function loadSession() {
 }
 
 export async function authenticate(mode, body) {
+  await loadSession()
   const result = await api(`/auth/${mode}`, { method: 'POST', body })
+  session.delivery = result.delivery || ''
   session.user = result.user
   session.ready = true
 }

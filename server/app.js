@@ -6,6 +6,11 @@ import { fileURLToPath } from 'node:url'
 import { authentication } from './auth.js'
 import { catalog } from './catalog.js'
 import { transaction } from './database.js'
+import { createMailer } from './mail.js'
+import { emailVerification, requireVerified } from './verification.js'
+import { notificationsRouter } from './notifications.js'
+import { profilePhotos, streamTeaser } from './media.js'
+import { plannerRouter } from './planner.js'
 import { managementRouter } from './management.js'
 import { clubCategories, eventTypes } from './seed.js'
 import {
@@ -23,8 +28,13 @@ export function createApp(
   db,
   {
     clientPath = defaultClientPath,
+    publicPath = fileURLToPath(new URL('../client/public/', import.meta.url)),
     secureCookies = false,
     demoAccounts = true,
+    mailer = createMailer(),
+    publicOrigin = process.env.PUBLIC_BASE_URL ||
+      process.env.SUPCONNECT_DEV_ORIGIN ||
+      'http://127.0.0.1:' + (process.env.PORT || 3001),
   } = {},
 ) {
   const app = express()
@@ -35,7 +45,10 @@ export function createApp(
       .prepare('SELECT 1 FROM users WHERE email = ?')
       .get('manager@supconnect.test'),
   )
+  const verification = emailVerification(db, mailer, publicOrigin)
   const auth = authentication(db, {
+    verification,
+    mailMode: mailer.mode,
     secureCookies,
     demoAccounts: demoAccounts && hasDemoAccounts,
   })
@@ -65,6 +78,7 @@ export function createApp(
     if (!club) throw new HttpError(404, 'Club not found.')
     res.json({
       club,
+      officers: data.officers(club.id),
       events: data
         .clubEvents(club.id)
         .filter((event) => event.startsAt > new Date().toISOString()),
@@ -84,6 +98,25 @@ export function createApp(
   api.post('/auth/login', auth.login)
   api.post('/auth/logout', auth.logout)
 
+  api.post('/auth/verification/resend', auth.required, async (req, res) => {
+    const delivery = await verification.issue(req.user)
+    if (delivery === 'failed')
+      throw new HttpError(
+        503,
+        'Email delivery failed. Please retry or contact the portal team.',
+      )
+    res.json({ delivery })
+  })
+  api.post('/auth/verification/confirm', (req, res) => {
+    verification.confirm(req.body.token)
+    res.json({ verified: true })
+  })
+  api.use('/me/notifications', notificationsRouter(db, auth))
+  profilePhotos(api, db, auth)
+  api.get('/media/events/:slug/teaser', (req, res) =>
+    streamTeaser(db, req, res),
+  )
+
   api.get('/me/dashboard', auth.required, (req, res) => {
     const { id } = req.user
     res.json({
@@ -91,6 +124,7 @@ export function createApp(
       clubs: data.memberClubs(id),
       registrations: data.registeredEvents(id),
       managedClubs: data.managedClubs(id),
+      savedEvents: data.savedEvents(id),
     })
   })
   api.patch('/me/profile', auth.required, (req, res) => {
@@ -103,14 +137,19 @@ export function createApp(
     res.json({ user: auth.getUser(req.user.id) })
   })
 
-  api.post('/clubs/:slug/membership', auth.required, (req, res) => {
-    const club = data.club(req.params.slug)
-    if (!club) throw new HttpError(404, 'Club not found.')
-    db.prepare(
-      'INSERT OR IGNORE INTO memberships (user_id, club_id) VALUES (?, ?)',
-    ).run(req.user.id, club.id)
-    res.json({ club: data.club(club.slug) })
-  })
+  api.post(
+    '/clubs/:slug/membership',
+    auth.required,
+    requireVerified,
+    (req, res) => {
+      const club = data.club(req.params.slug)
+      if (!club) throw new HttpError(404, 'Club not found.')
+      db.prepare(
+        'INSERT OR IGNORE INTO memberships (user_id, club_id) VALUES (?, ?)',
+      ).run(req.user.id, club.id)
+      res.json({ club: data.club(club.slug) })
+    },
+  )
   api.delete('/clubs/:slug/membership', auth.required, (req, res) => {
     const club = data.club(req.params.slug)
     if (!club) throw new HttpError(404, 'Club not found.')
@@ -121,29 +160,34 @@ export function createApp(
     res.json({ club: data.club(club.slug) })
   })
 
-  api.post('/events/:slug/registration', auth.required, (req, res) => {
-    const event = transaction(db, () => {
-      const selected = data.event(req.params.slug)
-      if (!selected) throw new HttpError(404, 'Event not found.')
-      if (
-        db
-          .prepare(
-            'SELECT 1 FROM registrations WHERE user_id = ? AND event_id = ?',
-          )
-          .get(req.user.id, selected.id)
-      )
-        return selected
-      if (selected.startsAt <= new Date().toISOString())
-        throw new HttpError(409, 'Registration has closed.')
-      if (selected.available < 1)
-        throw new HttpError(409, 'This event is full.')
-      db.prepare(
-        'INSERT INTO registrations (user_id, event_id) VALUES (?, ?)',
-      ).run(req.user.id, selected.id)
-      return data.event(req.params.slug)
-    })
-    res.json({ event })
-  })
+  api.post(
+    '/events/:slug/registration',
+    auth.required,
+    requireVerified,
+    (req, res) => {
+      const event = transaction(db, () => {
+        const selected = data.event(req.params.slug)
+        if (!selected) throw new HttpError(404, 'Event not found.')
+        if (
+          db
+            .prepare(
+              'SELECT 1 FROM registrations WHERE user_id = ? AND event_id = ?',
+            )
+            .get(req.user.id, selected.id)
+        )
+          return selected
+        if (selected.startsAt <= new Date().toISOString())
+          throw new HttpError(409, 'Registration has closed.')
+        if (selected.available < 1)
+          throw new HttpError(409, 'This event is full.')
+        db.prepare(
+          'INSERT INTO registrations (user_id, event_id) VALUES (?, ?)',
+        ).run(req.user.id, selected.id)
+        return data.event(req.params.slug)
+      })
+      res.json({ event })
+    },
+  )
   api.delete('/events/:slug/registration', auth.required, (req, res) => {
     const event = transaction(db, () => {
       const selected = data.event(req.params.slug)
@@ -168,6 +212,7 @@ export function createApp(
     res.status(201).json({ message: 'Your message has been saved.' })
   })
 
+  api.use(plannerRouter(db, data, auth))
   api.use('/manage', managementRouter(db, data, auth))
   api.use((_req, _res, next) =>
     next(new HttpError(404, 'API endpoint not found.')),
@@ -187,6 +232,8 @@ export function createApp(
         },
       }),
     )
+    // Media is shared by development and the portable production build.
+    app.use(express.static(publicPath, { index: false, maxAge: '1h' }))
     app.get('/{*path}', (req, res, next) => {
       if (!req.accepts('html') || /\.[^/]+$/.test(req.path)) return next()
       res.set('Cache-Control', 'no-cache')
@@ -198,7 +245,10 @@ export function createApp(
     if (res.headersSent) return next(error)
     if (error.type === 'entity.parse.failed')
       return res.status(400).json({ message: 'Send valid JSON.' })
-    if (error.status >= 400 && error.status < 500)
+    if (
+      error instanceof HttpError ||
+      (error.status >= 400 && error.status < 500)
+    )
       return res.status(error.status).json({ message: error.message })
     console.error(error)
     res.status(500).json({ message: 'Something went wrong. Please try again.' })

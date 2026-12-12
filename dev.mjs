@@ -5,6 +5,12 @@ import { fileURLToPath } from 'node:url'
 const vite = fileURLToPath(
   new URL('./node_modules/vite/bin/vite.js', import.meta.url),
 )
+try {
+  process.loadEnvFile('.env')
+} catch (e) {
+  if (e.code !== 'ENOENT') throw e
+}
+process.env.SUPCONNECT_DEV_ORIGIN = 'http://127.0.0.1:5173'
 const port = process.env.PORT || 3001
 const children = new Set()
 let stopping = false

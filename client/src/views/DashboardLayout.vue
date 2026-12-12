@@ -2,7 +2,9 @@
 import { provide, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
+  Bell,
   CalendarCheck,
+  Bookmark,
   ChevronRight,
   LayoutDashboard,
   LogOut,
@@ -12,7 +14,7 @@ import {
 } from '@lucide/vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
-import { initials } from '../services/format.js'
+import UserPhoto from '../components/UserPhoto.vue'
 import { session, signOut } from '../services/session.js'
 import { useResource } from '../services/useResource.js'
 
@@ -23,6 +25,8 @@ provide('dashboard', dashboard)
 
 const links = [
   { name: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+  { name: 'planner', label: 'My planner', icon: Bookmark },
+  { name: 'notifications', label: 'Notifications', icon: Bell },
   { name: 'profile', label: 'My profile', icon: UserRound },
   { name: 'my-clubs', label: 'My clubs', icon: UsersRound },
   { name: 'registrations', label: 'My registrations', icon: CalendarCheck },
@@ -48,9 +52,7 @@ async function logout() {
   <div class="shell dashboard-layout">
     <aside class="dashboard-sidebar">
       <div v-if="session.user" class="sidebar-person">
-        <span class="avatar avatar-large">{{
-          initials(session.user.name)
-        }}</span>
+        <UserPhoto :user="session.user" />
         <div>
           <strong>{{ session.user.name }}</strong><small>My SUP’CONNECT</small>
         </div>
@@ -98,6 +100,10 @@ async function logout() {
         >
           Retry dashboard refresh
         </button>
+        <div v-if="!session.user?.emailVerified" class="verify-strip">
+          <span>Verify your email to join clubs and reserve event places.</span
+          ><RouterLink to="/verify-email">Verify email</RouterLink>
+        </div>
         <RouterView />
       </template>
       <ResourceState

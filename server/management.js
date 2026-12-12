@@ -1,4 +1,6 @@
 import { clubPhotos } from '../shared/photos.js'
+import { manageTeasers, officerPhotos } from './media.js'
+import { requireVerified } from './verification.js'
 import { Router } from 'express'
 import { randomBytes } from 'node:crypto'
 import { transaction } from './database.js'
@@ -39,7 +41,7 @@ function coverSelection(req) {
 
 export function managementRouter(db, catalog, auth) {
   const router = Router()
-  router.use(auth.required)
+  router.use(auth.required, requireVerified)
 
   router.param('clubSlug', (req, _res, next, slug) => {
     const club = catalog.club(slug)
@@ -68,6 +70,7 @@ export function managementRouter(db, catalog, auth) {
   router.get('/:clubSlug', (req, res) => {
     res.json({
       club: req.club,
+      officers: catalog.officers(req.club.id),
       events: catalog.clubEvents(req.club.id),
       categories: clubCategories,
       eventTypes,
@@ -213,5 +216,19 @@ export function managementRouter(db, catalog, auth) {
     },
   )
 
+  officerPhotos(router, db, catalog)
+  manageTeasers(router, db)
+  router.patch('/:clubSlug/officers/:id', (req, res) => {
+    const name = requiredText(req.body.name, 'Name', 2, 80),
+      role = requiredText(req.body.role, 'Role', 2, 60)
+    const result = db
+      .prepare(
+        'UPDATE club_officers SET name=?,role=? WHERE id=? AND club_id=?',
+      )
+      .run(name, role, req.params.id, req.club.id)
+    if (!result.changes)
+      throw new HttpError(404, 'Officer not found in this club.')
+    res.json({ officers: catalog.officers(req.club.id) })
+  })
   return router
 }

@@ -1,6 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { Mail, Send } from '@lucide/vue'
+import { Send } from '@lucide/vue'
 import DirectoryHeader from '../components/DirectoryHeader.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import { api } from '../services/api.js'
@@ -27,11 +27,12 @@ async function submit() {
 
 <template>
   <DirectoryHeader
-    title="Contact SUP’CONNECT"
+    kicker="Student services"
+    title="Contact"
+    accent="SUP’CONNECT"
     description="Send a question or share feedback about the student portal."
-    ><Mail :size="54" :stroke-width="1.35"
-  /></DirectoryHeader>
-  <div class="shell directory-content">
+  />
+  <div class="shell directory-content contact-layout">
     <form
       class="surface detail-panel stack-form contact-form"
       @submit.prevent="submit"
@@ -73,5 +74,22 @@ async function submit() {
         </button>
       </div>
     </form>
+    <aside class="contact-note">
+      <img
+        src="/images/campus-small.webp"
+        alt="The entrance to SUP’COM in Tunis"
+        width="720"
+        height="520"
+      />
+      <p class="eyebrow">Club enquiries</p>
+      <h2>Ask the organizer</h2>
+      <p>
+        For workshop details, club meetings or an event booking, the club
+        profile lists the organizer’s contact address.
+      </p>
+      <RouterLink class="ruled-link" to="/clubs"
+        >Find a club contact</RouterLink
+      >
+    </aside>
   </div>
 </template>

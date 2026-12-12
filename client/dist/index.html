@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07152f" />
+    <script>
+      // Choose the palette before the first paint, including on a direct page load.
+      {
+        let saved
+        try {
+          saved = window.localStorage.getItem('supconnect.appearance')
+        } catch {}
+        const choice = saved === 'light' || saved === 'dark' ? saved : 'system'
+        const dark =
+          choice === 'dark' ||
+          (choice === 'system' &&
+            window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.appearance = choice
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      }
+      // Start the homepage's main image while Vue loads. Other routes use their own images.
+      if (location.pathname === '/') {
+        const photo = document.createElement('link')
+        photo.rel = 'preload'
+        photo.as = 'image'
+        photo.href = '/images/campus-night.webp'
+        photo.imageSrcset =
+          '/images/campus-night-small.webp 760w, /images/campus-night.webp 1600w'
+        photo.imageSizes = '100vw'
+        photo.fetchPriority = 'high'
+        document.head.append(photo)
+      }
+    </script>
+    <meta
+      name="description"
+      content="Discover SUP’COM student clubs, find upcoming events, and take part in campus life."
+    />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <title>SUP’CONNECT | Campus life at SUP’COM</title>
+    <script type="module" crossorigin src="/assets/index-CT2dVmlQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DI_QR2pG.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

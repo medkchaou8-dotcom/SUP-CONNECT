@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowLeft } from '@lucide/vue'
+import { ChevronLeft } from '@lucide/vue'
 import EmptyState from '../components/EmptyState.vue'
 </script>
 
@@ -11,7 +11,7 @@ import EmptyState from '../components/EmptyState.vue'
       description="Check the address or return to the home page."
     >
       <RouterLink to="/" class="button button-primary"
-        ><ArrowLeft :size="18" /> Back to home</RouterLink
+        ><ChevronLeft :size="18" /> Back to home</RouterLink
       >
     </EmptyState>
   </div>

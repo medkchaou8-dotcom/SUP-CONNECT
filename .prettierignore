@@ -1,5 +1,5 @@
 node_modules/
 client/dist/
+release/
 server/data/
 package-lock.json
-docs/lighthouse/

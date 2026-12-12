@@ -245,11 +245,17 @@ export function seed(db, includeDemo) {
       'Engineering',
     )
     const manager = user.run(
-      'Sara Manager',
+      'Sara Ben Salem',
       'manager@supconnect.test',
       hashPassword('CampusDemo2026!'),
       'Engineering',
     )
+    db.prepare(
+      'UPDATE users SET email_verified_at=?,portrait=? WHERE id=?',
+    ).run(new Date().toISOString(), 'student', student.lastInsertRowid)
+    db.prepare(
+      'UPDATE users SET email_verified_at=?,portrait=? WHERE id=?',
+    ).run(new Date().toISOString(), 'tech-chair', manager.lastInsertRowid)
     db.prepare(
       'INSERT INTO memberships (user_id, club_id) VALUES (?, 1), (?, 1)',
     ).run(student.lastInsertRowid, manager.lastInsertRowid)

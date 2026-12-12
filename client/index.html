@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="same-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#07152f" />
     <script>
       // Choose the palette before the first paint, including on a direct page load.
       {
@@ -18,20 +19,16 @@
             window.matchMedia?.('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.appearance = choice
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').content = dark
-          ? '#101d30'
-          : '#ffffff'
       }
       // Start the homepage's main image while Vue loads. Other routes use their own images.
       if (location.pathname === '/') {
         const photo = document.createElement('link')
         photo.rel = 'preload'
         photo.as = 'image'
-        photo.href = '/images/campus.webp'
+        photo.href = '/images/campus-night.webp'
         photo.imageSrcset =
-          '/images/campus-small.webp 720w, /images/campus.webp 1200w'
-        photo.imageSizes =
-          '(max-width: 700px) 100vw, (max-width: 900px) 49vw, (max-width: 1280px) 56vw, 700px'
+          '/images/campus-night-small.webp 760w, /images/campus-night.webp 1600w'
+        photo.imageSizes = '100vw'
         photo.fetchPriority = 'high'
         document.head.append(photo)
       }

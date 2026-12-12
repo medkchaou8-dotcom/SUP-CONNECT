@@ -1,145 +1,178 @@
 <script setup>
-import { ArrowRight, ArrowUpRight, CalendarDays, UsersRound } from '@lucide/vue'
-import PhotoGallery from '../components/PhotoGallery.vue'
-import { campusGallery } from '../services/photos.js'
+import ActivityPhoto from '../components/ActivityPhoto.vue'
+import { computed } from 'vue'
+import { Play, Compass, MapPin, Radio, Clapperboard } from '@lucide/vue'
 import ClubCard from '../components/ClubCard.vue'
-import EmptyState from '../components/EmptyState.vue'
-import EventRow from '../components/EventRow.vue'
+import PhotoGallery from '../components/PhotoGallery.vue'
 import ResourceState from '../components/ResourceState.vue'
-import { session } from '../services/session.js'
+import { coverPhoto } from '../services/editorial.js'
+import { campusGallery, eventPhoto } from '../services/photos.js'
 import { useResource } from '../services/useResource.js'
-
-const clubs = useResource('/clubs')
-const events = useResource('/events')
+import { dateParts, imagePath, time } from '../services/format.js'
+const clubs = useResource('/clubs'),
+  events = useResource('/events')
+const featured = computed(() =>
+  ['tech', 'media', 'sport']
+    .map((t) => clubs.data.value?.clubs.find((c) => c.theme === t))
+    .filter(Boolean),
+)
+const upcoming = computed(() => events.data.value?.events.slice(0, 3) || [])
+const next = computed(() => upcoming.value[0])
+const shots = [coverPhoto, campusGallery[0], campusGallery[3], campusGallery[1]]
 </script>
-
 <template>
-  <div class="home-page">
-    <div class="shell home-top">
-      <section class="campus-hero" aria-labelledby="hero-title">
-        <PhotoGallery
-          class="hero-media"
-          :photos="campusGallery"
-          label="Campus photo gallery"
-          sizes="(max-width: 700px) 100vw, (max-width: 900px) 49vw, (max-width: 1280px) 56vw, 700px"
-          home
-        />
-        <div class="hero-content">
-          <p class="eyebrow"><span></span> The SUP’COM student portal</p>
-          <h1 id="hero-title">Campus life<br />starts <em>here.</em></h1>
+  <div class="signal-home">
+    <section class="hero-shell" aria-labelledby="signal-heading">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="signal-kicker">
+            <span class="signal-bars" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+            SUP’COM · Student life
+          </p>
+          <h1 id="signal-heading">
+            Campus <br /><em>in motion<span>.</span></em>
+          </h1>
           <p class="hero-description">
-            Find a club, see what’s on, and get involved in student life at
-            SUP’COM.
+            Discover the clubs, people and events shaping life at SUP’COM in
+            Tunis.
           </p>
           <div class="hero-actions">
-            <RouterLink to="/clubs" class="button button-primary"
-              >Explore clubs <ArrowRight :size="19"
-            /></RouterLink>
-            <RouterLink to="/events" class="button button-glass"
-              ><CalendarDays :size="18" /> View events</RouterLink
+            <RouterLink to="/clubs" class="button signal-primary"
+              ><Compass :size="18" />Explore clubs</RouterLink
+            ><RouterLink to="/teasers" class="button signal-glass"
+              ><Play :size="16" fill="currentColor" />Watch teasers</RouterLink
             >
           </div>
         </div>
-      </section>
-      <div class="portal-strip surface">
-        <RouterLink to="/clubs" class="portal-item">
-          <span class="portal-icon"><UsersRound :size="21" /></span>
-          <span
-            ><strong>Student clubs</strong
-            ><small>{{
-              clubs.data.value
-                ? clubs.data.value.clubs.length + ' clubs to explore'
-                : 'Browse the directory'
-            }}</small></span
-          >
-          <ArrowUpRight :size="16" />
-        </RouterLink>
-        <RouterLink to="/events" class="portal-item">
-          <span class="portal-icon"><CalendarDays :size="21" /></span>
-          <span
-            ><strong>Campus calendar</strong
-            ><small>{{
-              events.data.value
-                ? events.data.value.events.length + ' upcoming events'
-                : 'See what’s coming up'
-            }}</small></span
-          >
-          <ArrowUpRight :size="16" />
-        </RouterLink>
-        <RouterLink
-          :to="session.user ? '/dashboard' : '/register'"
-          class="portal-item portal-join"
-        >
-          <span
-            ><strong>{{
-              session.user ? 'Your dashboard' : 'Join SUP’CONNECT'
-            }}</strong
-            ><small>{{
-              session.user
-                ? 'See your clubs and events'
-                : 'Create your student account'
-            }}</small></span
-          >
-          <ArrowUpRight :size="18" />
-        </RouterLink>
-      </div>
-    </div>
-
-    <section class="shell home-section" aria-labelledby="featured-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="featured-title">Explore student clubs</h2>
-          <p>Meet the teams behind campus life.</p>
+        <div class="scene-pin" aria-hidden="true">
+          <i></i>SUP’COM campus · Tunis
         </div>
-        <RouterLink to="/clubs" class="text-link"
-          >View all clubs <ArrowRight :size="17"
-        /></RouterLink>
       </div>
-      <ResourceState
-        :loading="clubs.loading.value"
-        :error="clubs.error.value"
-        @retry="clubs.refresh"
-      >
-        <div v-if="clubs.data.value" class="club-grid">
-          <ClubCard
-            v-for="club in clubs.data.value.clubs.slice(0, 3)"
-            :key="club.id"
-            :club="club"
-          />
-        </div>
-      </ResourceState>
     </section>
-
-    <section class="home-events" aria-labelledby="upcoming-title">
-      <div class="shell">
+    <div class="home-paper">
+      <div class="broadcast-bar">
+        <div class="shell">
+          <span class="broadcast-label"><Radio :size="17" />Up next</span
+          ><template v-if="next"
+            ><b>{{ next.title }}</b
+            ><span class="broadcast-when"
+              >{{ dateParts(next.startsAt).day }}
+              {{ dateParts(next.startsAt).month }} ·
+              {{ time(next.startsAt) }}</span
+            ></template
+          ><RouterLink :to="next ? '/events/' + next.slug : '/events'"
+            >View event calendar</RouterLink
+          >
+        </div>
+      </div>
+      <section class="shell programme-section">
         <div class="section-heading">
           <div>
-            <h2 id="upcoming-title">Coming up on campus</h2>
-            <p>Workshops, meetups, and competitions hosted by student clubs.</p>
+            <p class="eyebrow"><i></i>Campus calendar</p>
+            <h2>Coming up<span class="signal-period">.</span></h2>
           </div>
-          <RouterLink to="/events" class="text-link"
-            >View all events <ArrowRight :size="17"
-          /></RouterLink>
+          <RouterLink class="ruled-link" to="/events">All events</RouterLink>
         </div>
         <ResourceState
           :loading="events.loading.value"
           :error="events.error.value"
           @retry="events.refresh"
-        >
-          <div v-if="events.data.value?.events.length" class="event-list">
-            <EventRow
-              v-for="event in events.data.value.events.slice(0, 3)"
+          ><div v-if="upcoming.length" class="programme-grid">
+            <article
+              v-for="event in upcoming"
               :key="event.id"
-              :event="event"
-            />
+              class="programme-card"
+            >
+              <RouterLink
+                class="programme-pic"
+                :to="
+                  event.teaser
+                    ? { name: 'teasers', query: { event: event.slug } }
+                    : '/events/' + event.slug
+                "
+                :aria-label="
+                  (event.teaser ? 'Watch teaser for ' : 'Open ') + event.title
+                "
+                ><ActivityPhoto
+                  :src="imagePath(eventPhoto(event).id)"
+                  alt=""
+                  loading="lazy"
+                  width="640"
+                  height="360" /><span
+                  v-if="event.teaser"
+                  class="programme-play"
+                  ><Play :size="16" fill="currentColor" /></span
+              ></RouterLink>
+              <div class="programme-meta">
+                <time :datetime="event.startsAt"
+                  >{{ dateParts(event.startsAt).day }}
+                  {{ dateParts(event.startsAt).month }}</time
+                ><span>{{ event.type }}</span>
+              </div>
+              <h3>
+                <RouterLink :to="'/events/' + event.slug">{{
+                  event.title
+                }}</RouterLink>
+              </h3>
+              <p>
+                <MapPin :size="14" />{{ event.location }} · {{ event.clubName }}
+              </p>
+            </article>
           </div>
-          <EmptyState
-            v-else
-            title="No upcoming events"
-            description="Check back for new events from student clubs."
-          />
-        </ResourceState>
-      </div>
-    </section>
+          <p v-else class="plain-empty">
+            The next programme will appear here when a club publishes an event.
+          </p></ResourceState
+        >
+      </section>
+      <section class="club-wave">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><i></i>Student communities</p>
+              <h2>Find your club<span class="signal-period">.</span></h2>
+            </div>
+            <RouterLink class="ruled-link" to="/clubs"
+              >Full directory</RouterLink
+            >
+          </div>
+          <ResourceState
+            :loading="clubs.loading.value"
+            :error="clubs.error.value"
+            @retry="clubs.refresh"
+            ><div class="club-grid">
+              <ClubCard
+                v-for="club in featured"
+                :club="club"
+                :key="club.id"
+              /></div></ResourceState
+          ><RouterLink
+            class="button button-primary finder-home"
+            to="/clubs/finder"
+            ><Compass :size="17" />Find my club</RouterLink
+          >
+        </div>
+      </section>
+      <section class="shell gallery-feature">
+        <div>
+          <p class="eyebrow"><Clapperboard :size="16" />Campus gallery</p>
+          <h2>Inside SUP’COM<span class="signal-period">.</span></h2>
+          <p>
+            Browse the original campus photograph and the club photo series.
+            Open the contact sheet for a closer look.
+          </p>
+          <RouterLink to="/journal" class="ruled-link"
+            >Visit the journal</RouterLink
+          >
+        </div>
+        <PhotoGallery
+          :photos="shots"
+          home
+          label="Campus photo journal"
+          sizes="(max-width:760px) 92vw, 53vw"
+        />
+      </section>
+    </div>
   </div>
 </template>

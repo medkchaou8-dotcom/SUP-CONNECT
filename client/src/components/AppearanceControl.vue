@@ -32,7 +32,7 @@ function apply() {
   root.dataset.theme = theme
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#101d30' : '#ffffff')
+    ?.setAttribute('content', '#07152f')
 }
 
 function choose(value) {

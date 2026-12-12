@@ -1,6 +1,6 @@
 <script setup>
+import ActivityPhoto from '../components/ActivityPhoto.vue'
 import { inject, ref } from 'vue'
-import { ArrowRight, ArrowUpRight } from '@lucide/vue'
 import EmptyState from '../components/EmptyState.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import { api } from '../services/api.js'
@@ -38,13 +38,18 @@ async function leave(club) {
       :key="club.id"
       class="surface membership-row"
     >
-      <img :src="imagePath(club.theme)" alt="" width="62" height="62" />
+      <ActivityPhoto
+        :src="imagePath(club.theme)"
+        alt=""
+        width="62"
+        height="62"
+      />
       <div>
         <RouterLink
           :to="{ name: 'club', params: { slug: club.slug } }"
           class="text-link"
-          >{{ club.name }} <ArrowUpRight :size="16"
-        /></RouterLink>
+          >{{ club.name }}
+        </RouterLink>
         <p>{{ club.category }}</p>
       </div>
       <button
@@ -64,7 +69,7 @@ async function leave(club) {
     description="Find a community in the clubs directory."
   >
     <RouterLink to="/clubs" class="button button-primary button-small"
-      >Explore clubs <ArrowRight :size="17"
-    /></RouterLink>
+      >Explore clubs
+    </RouterLink>
   </EmptyState>
 </template>

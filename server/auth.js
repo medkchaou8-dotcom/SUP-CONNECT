@@ -21,9 +21,13 @@ function readToken(req) {
   return /^[a-f0-9]{64}$/.test(token ?? '') ? token : null
 }
 
-const userSelect = 'SELECT id, name, email, program, bio FROM users'
+const userSelect =
+  'SELECT id,name,email,program,bio,portrait,email_verified_at AS emailVerified,(SELECT version FROM profile_photos WHERE user_id=users.id) AS photoVersion FROM users'
 
-export function authentication(db, { secureCookies, demoAccounts }) {
+export function authentication(
+  db,
+  { secureCookies, demoAccounts, verification, mailMode },
+) {
   const cookieOptions = {
     httpOnly: true,
     sameSite: 'lax',
@@ -65,6 +69,7 @@ export function authentication(db, { secureCookies, demoAccounts }) {
       res.json({
         user: session ? getUser(session.user_id) : null,
         demoAccounts,
+        mailMode,
       })
     },
     required(req, _res, next) {
@@ -80,10 +85,14 @@ export function authentication(db, { secureCookies, demoAccounts }) {
       req.user = getUser(session.user_id)
       next()
     },
-    register(req, res) {
+    async register(req, res) {
       const name = requiredText(req.body.name, 'Name', 2, 80)
       const email = validateEmail(req.body.email)
       const password = validatePassword(req.body.password)
+      if (
+        ['manager@supconnect.test', 'student@supconnect.test'].includes(email)
+      )
+        throw new HttpError(409, 'This address is reserved for a demo account.')
       const { changes, lastInsertRowid } = db
         .prepare(
           `
@@ -97,7 +106,9 @@ export function authentication(db, { secureCookies, demoAccounts }) {
           'An account already exists for this email. Sign in to continue.',
         )
       startSession(req, res, lastInsertRowid)
-      res.status(201).json({ user: getUser(lastInsertRowid) })
+      const user = getUser(lastInsertRowid)
+      const delivery = await verification.issue(user)
+      res.status(201).json({ user, delivery })
     },
     login(req, res) {
       const email = validateEmail(req.body.email)

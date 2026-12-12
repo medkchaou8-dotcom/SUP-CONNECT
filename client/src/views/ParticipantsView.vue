@@ -1,7 +1,7 @@
 <script setup>
 import { computed, inject, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowLeft } from '@lucide/vue'
+import { ChevronLeft } from '@lucide/vue'
 import EmptyState from '../components/EmptyState.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
@@ -63,7 +63,7 @@ async function saveAttendance(person, input) {
   <RouterLink
     :to="{ name: 'manage', params: { slug: route.params.slug } }"
     class="back-link"
-    ><ArrowLeft :size="17" /> Club management</RouterLink
+    ><ChevronLeft :size="17" /> Club management</RouterLink
   >
   <div class="dashboard-heading">
     <h1>Participants &amp; attendance</h1>

@@ -9,7 +9,14 @@ import { openDatabase } from '../server/database.js'
 
 async function fixture(t, dbPath = ':memory:', options) {
   const db = openDatabase(dbPath)
-  const server = createApp(db, options).listen(0, '127.0.0.1')
+  const links = new Map()
+  const mailer = {
+    mode: 'local',
+    async sendVerification(to, link) {
+      links.set(to, link)
+    },
+  }
+  const server = createApp(db, { mailer, ...options }).listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(async () => {
     await new Promise((resolve) => server.close(resolve))
@@ -31,12 +38,22 @@ async function fixture(t, dbPath = ':memory:', options) {
       })
       const setCookie = response.headers.get('set-cookie')
       if (setCookie) cookie = setCookie.split(';')[0]
-      const result = response.status === 204 ? null : await response.json()
+      const result =
+        response.status === 204
+          ? null
+          : response.headers.get('content-type')?.includes('text/calendar')
+            ? await response.text()
+            : await response.json()
       assert.equal(response.status, status, JSON.stringify(result))
       return result
     }
   }
-  return { client, db, base }
+  const verify = (request, email) =>
+    request(
+      '/auth/verification/confirm',
+      post({ token: new URL(links.get(email)).hash.slice(7) }),
+    )
+  return { client, db, base, verify }
 }
 
 const password = 'CampusDemo2026!'
@@ -91,7 +108,7 @@ test('account, profile, memberships and registrations persist in SQLite', async 
   const dbPath = join(directory, 'test.sqlite')
   try {
     await t.test('create and update account', async (subtest) => {
-      const { client } = await fixture(subtest, dbPath)
+      const { client, verify } = await fixture(subtest, dbPath)
       const student = client()
       const account = {
         name: 'New Student',
@@ -99,6 +116,7 @@ test('account, profile, memberships and registrations persist in SQLite', async 
         password,
       }
       const { user } = await student('/auth/register', post(account, 201))
+      await verify(student, account.email)
       assert.equal(user.email, account.email)
       assert.equal(user.password_hash, undefined)
       await student(
@@ -162,7 +180,7 @@ test('account, profile, memberships and registrations persist in SQLite', async 
 })
 
 test('per-club management, event capacity, attendance and deletion', async (t) => {
-  const { client } = await fixture(t)
+  const { client, verify } = await fixture(t)
   const student = client()
   const manager = client()
   const secondStudent = client()
@@ -181,6 +199,7 @@ test('per-club management, event capacity, attendance and deletion', async (t) =
       201,
     ),
   )
+  await verify(secondStudent, 'second@example.test')
   await student('/manage/tech-club', { status: 403 })
   await manager('/manage/media-club', { status: 403 })
   await manager('/manage/tech-club/events/campus-photo-walk/participants', {
@@ -272,6 +291,26 @@ test('opening a legacy SQLite database preserves event and attendance data', asy
   t.after(() => rm(directory, { recursive: true, force: true }))
   const file = join(directory, 'older.sqlite')
   const old = openDatabase(file)
+  // Reproduce the schema from before the planner and community features.
+  for (const row of old
+    .prepare(
+      "SELECT name FROM sqlite_schema WHERE type='trigger' AND name LIKE 'nt_%'",
+    )
+    .all())
+    old.exec('DROP TRIGGER ' + row.name)
+  for (const table of [
+    'saved_events',
+    'notifications',
+    'officer_photos',
+    'club_officers',
+    'profile_photos',
+    'event_teasers',
+    'email_verifications',
+  ])
+    old.exec('DROP TABLE ' + table)
+  old.exec(
+    'ALTER TABLE users DROP COLUMN email_verified_at; ALTER TABLE users DROP COLUMN portrait',
+  )
   old.exec('ALTER TABLE events DROP COLUMN cover_id')
   old
     .prepare('UPDATE events SET location = ? WHERE slug = ?')
@@ -290,6 +329,10 @@ test('opening a legacy SQLite database preserves event and attendance data', asy
     const event = upgraded
       .prepare('SELECT location, cover_id FROM events WHERE slug = ?')
       .get('python-workshop')
+    assert.equal(
+      upgraded.prepare('SELECT COUNT(*) AS n FROM saved_events').get().n,
+      0,
+    )
     assert.equal(event.location, 'Old lab')
     assert.equal(event.cover_id, null)
     assert.equal(
@@ -363,4 +406,75 @@ test('production compresses text and caches hashed assets', async (t) => {
   assert.equal(html.headers.get('cache-control'), 'no-cache')
   const api = await fetch(new URL('/api/clubs', base))
   assert.equal(api.headers.get('cache-control'), 'no-store')
+})
+
+test('a private planner keeps bookmarks separate from registrations and exports each upcoming event once', async (t) => {
+  const { client } = await fixture(t)
+  const student = client(),
+    manager = client(),
+    guest = client()
+  const path = '/me/planner/campus-photo-walk'
+  await guest(path, post({}, 401))
+  await guest('/me/planner/calendar', { status: 401 })
+  await student(
+    '/auth/login',
+    post({ email: 'student@supconnect.test', password }),
+  )
+  await manager(
+    '/auth/login',
+    post({ email: 'manager@supconnect.test', password }),
+  )
+  const seats = (await guest('/events/campus-photo-walk')).available
+  await student(path, post({}, 204))
+  await student(path, post({}, 204))
+  assert.equal((await guest('/events/campus-photo-walk')).available, seats)
+  assert.deepEqual(
+    (await student('/me/dashboard')).savedEvents.map((e) => e.slug),
+    ['campus-photo-walk'],
+  )
+  assert.deepEqual((await manager('/me/dashboard')).savedEvents, [])
+  await student('/events/campus-photo-walk/registration', post())
+  const cal = await student('/me/planner/calendar')
+  assert.equal((cal.match(/BEGIN:VEVENT/g) || []).length, 2)
+  assert.equal(
+    (cal.match(/UID:campus-photo-walk@supconnect.test/g) || []).length,
+    1,
+  )
+  const single = await guest('/calendar/event/campus-photo-walk')
+  assert.match(single, /DTSTART:\d{8}T\d{6}Z/)
+  assert.equal((single.match(/BEGIN:VEVENT/g) || []).length, 1)
+  await student(path, remove(204))
+  assert.ok(
+    (await student('/me/dashboard')).registrations.some(
+      (e) => e.slug === 'campus-photo-walk',
+    ),
+  )
+  await student('/me/planner/python-workshop', post({}, 204))
+  await manager('/manage/tech-club/events/python-workshop', remove(204))
+  assert.deepEqual((await student('/me/dashboard')).savedEvents, [])
+  assert.doesNotMatch(
+    await student('/me/planner/calendar'),
+    /UID:python-workshop/,
+  )
+})
+
+test('calendar text escapes multiline values and folds Unicode without splitting characters', async () => {
+  const { calendarFile } = await import('../server/planner.js')
+  const file = calendarFile([
+    {
+      slug: 'type-study',
+      startsAt: '2026-10-09T15:00:00Z',
+      endsAt: '2026-10-09T16:00:00Z',
+      title: 'Design, type; print',
+      clubName: 'Art Club',
+      location: 'Studio',
+      description: 'A café\n' + 'é'.repeat(150),
+    },
+  ])
+  const lines = file.split('\r\n')
+  assert.ok(lines.every((line) => Buffer.byteLength(line) <= 75))
+  assert.ok(lines.some((line) => line.startsWith(' ')))
+  const unfolded = file.replaceAll('\r\n ', '')
+  assert.ok(unfolded.includes('SUMMARY:Design\\, type\\; print'))
+  assert.ok(unfolded.includes('A café\\n' + 'é'.repeat(150)))
 })

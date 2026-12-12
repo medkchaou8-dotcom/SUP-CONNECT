@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, Eye, EyeOff } from '@lucide/vue'
+import { Eye, EyeOff } from '@lucide/vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import { authenticate, session } from '../services/session.js'
 
@@ -30,6 +30,10 @@ async function submit(demo) {
       ? { email: `${demo}@supconnect.test`, password: 'CampusDemo2026!' }
       : { name: form.name, email: form.email, password: form.password }
     await authenticate(register.value && !demo ? 'register' : 'login', body)
+    if (register.value && !demo) {
+      await router.replace({ name: 'verify', query: route.query })
+      return
+    }
     const next = route.query.next
     await router.replace(
       typeof next === 'string' && /^\/(?![\\/])/.test(next)
@@ -56,10 +60,7 @@ async function submit(demo) {
         />
         <div>
           <p class="eyebrow"><span></span> SUP’COM student life</p>
-          <p class="auth-photo-title">
-            Make campus<br />
-            <em>yours.</em>
-          </p>
+          <p class="auth-photo-title">Your campus,<br /><em>in focus.</em></p>
           <p>
             Join a club, sign up for events, and keep track of it all in your
             dashboard.
@@ -148,7 +149,6 @@ async function submit(demo) {
             :disabled="busy"
           >
             {{ busy ? 'Please wait…' : register ? 'Create account' : 'Log in' }}
-            <ArrowRight :size="18" />
           </button>
         </form>
         <div v-if="session.demoAccounts && !register" class="demo-sign-in">

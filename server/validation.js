@@ -23,7 +23,11 @@ export function optionalText(value, label, max) {
 
 export function validateEmail(value) {
   const email = requiredText(value, 'Email address', 5, 254).toLowerCase()
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (
+    !/^[A-Z0-9.!#$%&'*+\/=?^_\x60{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(
+      email,
+    )
+  )
     throw new HttpError(400, 'Enter a valid email address.')
   return email
 }

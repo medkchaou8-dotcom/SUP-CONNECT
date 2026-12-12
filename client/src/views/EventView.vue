@@ -1,9 +1,12 @@
 <script setup>
+import ActivityPhoto from '../components/ActivityPhoto.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  ArrowLeft,
-  ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
+  Download,
+  ChevronLeft,
   CalendarDays,
   Clock3,
   MapPin,
@@ -11,6 +14,7 @@ import {
   UsersRound,
 } from '@lucide/vue'
 import { eventPhoto, photoSrcset } from '../services/photos.js'
+import EventPlayer from '../components/EventPlayer.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
 import { api } from '../services/api.js'
@@ -44,6 +48,40 @@ const registered = computed(
 const date = computed(() =>
   event.value ? dateParts(event.value.startsAt) : {},
 )
+const saved = computed(
+  () =>
+    dashboard.data.value?.savedEvents.some(
+      (item) => item.slug === event.value?.slug,
+    ) ?? false,
+)
+const saving = ref(false)
+async function toggleSave() {
+  const slug = event.value.slug,
+    wasSaved = saved.value
+  saving.value = true
+  problem.value = feedback.value = ''
+  try {
+    await loadSession()
+    if (!session.user) {
+      await router.push({ name: 'login', query: { next: route.fullPath } })
+      return
+    }
+    await api('/me/planner/' + slug, { method: wasSaved ? 'DELETE' : 'POST' })
+    if (event.value?.slug !== slug) return
+    if (dashboard.data.value)
+      dashboard.data.value.savedEvents = wasSaved
+        ? dashboard.data.value.savedEvents.filter((item) => item.slug !== slug)
+        : [...dashboard.data.value.savedEvents, event.value]
+    else dashboard.refresh()
+    feedback.value = wasSaved
+      ? 'Bookmark removed.'
+      : 'Bookmarked in your planner.'
+  } catch (e) {
+    if (event.value?.slug === slug) problem.value = e.message
+  } finally {
+    saving.value = false
+  }
+}
 const busy = ref(false)
 const feedback = ref('')
 const problem = ref('')
@@ -64,6 +102,10 @@ async function toggleRegistration() {
     await loadSession()
     if (!session.user) {
       await router.push({ name: 'login', query: { next: route.fullPath } })
+      return
+    }
+    if (!wasRegistered && !session.user.emailVerified) {
+      await router.push({ name: 'verify', query: { next: route.fullPath } })
       return
     }
     const result = await api(`/events/${slug}/registration`, {
@@ -106,13 +148,13 @@ async function toggleRegistration() {
 <template>
   <div class="shell detail-page">
     <RouterLink to="/events" class="back-link"
-      ><ArrowLeft :size="17" /> All events</RouterLink
+      ><ChevronLeft :size="17" /> All events</RouterLink
     >
     <ResourceState :loading="loading" :error="error" @retry="refresh">
       <template v-if="event">
         <section class="event-hero surface">
           <div class="event-hero-image">
-            <img
+            <ActivityPhoto
               :src="imagePath(cover.id)"
               :srcset="photoSrcset(cover)"
               sizes="(max-width: 700px) 100vw, 48vw"
@@ -134,8 +176,8 @@ async function toggleRegistration() {
             <RouterLink
               :to="{ name: 'club', params: { slug: event.clubSlug } }"
               class="text-link"
-              >Hosted by {{ event.clubName }} <ArrowUpRight :size="16"
-            /></RouterLink>
+              >Hosted by {{ event.clubName }}
+            </RouterLink>
             <div class="event-detail-meta">
               <div class="info-line">
                 <CalendarDays :size="20" /><time :datetime="event.startsAt">{{
@@ -176,6 +218,7 @@ async function toggleRegistration() {
               type="button"
               :disabled="
                 busy ||
+                saving ||
                 dashboard.loading.value ||
                 Boolean(dashboard.error.value) ||
                 (!registered && event.available === 0)
@@ -193,6 +236,29 @@ async function toggleRegistration() {
                       : 'Event full'
               }}
             </button>
+            <button
+              v-if="isUpcoming(event) || saved"
+              class="button button-outline full-button"
+              :aria-pressed="saved"
+              :disabled="
+                saving ||
+                busy ||
+                dashboard.loading.value ||
+                Boolean(dashboard.error.value)
+              "
+              @click="toggleSave"
+            >
+              <BookmarkCheck v-if="saved" :size="17" /><Bookmark
+                v-else
+                :size="17"
+              />{{ saved ? 'Remove bookmark' : 'Bookmark event' }}
+            </button>
+            <a
+              class="calendar-download text-link"
+              :href="'/api/calendar/event/' + event.slug"
+              download
+              ><Download :size="16" />Download calendar file</a
+            >
             <FormFeedback
               :error="problem || dashboard.error.value"
               :success="feedback"
@@ -207,6 +273,10 @@ async function toggleRegistration() {
             </button>
           </aside>
           <section class="detail-panel surface">
+            <div v-if="event.teaser" class="event-detail-teaser">
+              <p class="eyebrow">Event teaser</p>
+              <EventPlayer :event="event" />
+            </div>
             <h2>About the event</h2>
             <p class="multiline">{{ event.description }}</p>
           </section>

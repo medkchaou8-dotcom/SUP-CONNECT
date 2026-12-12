@@ -1,8 +1,10 @@
+import { teaserFor } from '../shared/teasers.js'
 const clubSelect = `SELECT c.*,
   (SELECT COUNT(*) FROM memberships m WHERE m.club_id = c.id) AS members
   FROM clubs c`
 
 const eventSelect = `SELECT e.*, c.slug AS club_slug, c.name AS club_name, c.theme,
+  (SELECT version FROM event_teasers WHERE event_id=e.id) AS teaser_version,
   (SELECT COUNT(*) FROM registrations r WHERE r.event_id = e.id) AS registration_count
   FROM events e JOIN clubs c ON c.id = e.club_id`
 
@@ -25,6 +27,7 @@ const serializeEvent = (row) =>
     id: row.id,
     slug: row.slug,
     title: row.title,
+    teaser: teaserFor(row.slug, row.teaser_version),
     coverId: row.cover_id ?? null,
     type: row.type,
     clubSlug: row.club_slug,
@@ -43,6 +46,12 @@ export function catalog(db) {
   return {
     clubs: () =>
       db.prepare(`${clubSelect} ORDER BY c.id`).all().map(serializeClub),
+    officers: (clubId) =>
+      db
+        .prepare(
+          'SELECT id,name,role,portrait,(SELECT version FROM officer_photos WHERE officer_id=club_officers.id) AS photoVersion FROM club_officers WHERE club_id=? ORDER BY position',
+        )
+        .all(clubId),
     club: (slug) =>
       serializeClub(db.prepare(`${clubSelect} WHERE c.slug = ?`).get(slug)),
     memberClubs: (userId) =>
@@ -73,6 +82,15 @@ export function catalog(db) {
         .map(serializeEvent),
     event: (slug) =>
       serializeEvent(db.prepare(`${eventSelect} WHERE e.slug = ?`).get(slug)),
+    savedEvents: (userId) =>
+      db
+        .prepare(
+          `${eventSelect}
+        JOIN saved_events saved ON saved.event_id = e.id
+        WHERE saved.user_id = ? ORDER BY e.starts_at`,
+        )
+        .all(userId)
+        .map(serializeEvent),
     registeredEvents: (userId) =>
       db
         .prepare(

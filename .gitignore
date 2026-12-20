@@ -2,6 +2,5 @@ node_modules/
 server/data/
 .env
 .DS_Store
-CONTEXT.md
-.rollback/
+
 SUPCONNECT-submission/

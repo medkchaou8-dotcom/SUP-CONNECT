@@ -42,6 +42,18 @@ const serializeEvent = (row) =>
     registrationStatus: row.registration_status,
   }
 
+function eventsInDisplayOrder(events) {
+  const now = new Date().toISOString()
+  return events.sort((a, b) => {
+    const aUpcoming = a.endsAt > now
+    const bUpcoming = b.endsAt > now
+    if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1
+    return aUpcoming
+      ? a.startsAt.localeCompare(b.startsAt)
+      : b.startsAt.localeCompare(a.startsAt)
+  })
+}
+
 export function catalog(db) {
   return {
     clubs: () =>
@@ -71,15 +83,14 @@ export function catalog(db) {
         .all(userId)
         .map(serializeClub),
     events: () =>
-      db
-        .prepare(`${eventSelect} WHERE e.starts_at > ? ORDER BY e.starts_at`)
-        .all(new Date().toISOString())
-        .map(serializeEvent),
+      eventsInDisplayOrder(db.prepare(eventSelect).all().map(serializeEvent)),
     clubEvents: (clubId) =>
-      db
-        .prepare(`${eventSelect} WHERE c.id = ? ORDER BY e.starts_at`)
-        .all(clubId)
-        .map(serializeEvent),
+      eventsInDisplayOrder(
+        db
+          .prepare(`${eventSelect} WHERE c.id = ?`)
+          .all(clubId)
+          .map(serializeEvent),
+      ),
     event: (slug) =>
       serializeEvent(db.prepare(`${eventSelect} WHERE e.slug = ?`).get(slug)),
     savedEvents: (userId) =>

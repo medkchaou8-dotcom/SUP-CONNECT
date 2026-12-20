@@ -25370,107 +25370,107 @@ import { randomBytes, scryptSync } from "node:crypto";
 var clubs = [
   [
     "tech-club",
-    "Tech Club",
-    "Technology",
-    "Build, code, and experiment together.",
-    "A community for curious builders. We run hands-on coding sessions, prototype with hardware, and share what we learn along the way.",
+    "SUP\u2019Robot",
+    "Robotics",
+    "Build robots and compete together.",
+    "SUP\u2019Robot brings students together to design, program and test robots for practical challenges.",
     [
-      "Build practical engineering skills",
-      "Share knowledge through peer workshops",
-      "Prototype ideas in small teams"
+      "Learn robotics through practice",
+      "Build and test robots in teams",
+      "Compete in engineering challenges"
     ],
     "tech"
   ],
   [
     "media-club",
-    "Media Club",
-    "Media",
-    "Tell the stories that make campus yours.",
-    "We bring campus stories to life through photography, video, and design. Join a shoot, learn editing, or help document the next student event.",
+    "Team SUP\u2019COM",
+    "Community",
+    "Connect students with the world of ICT.",
+    "Team SUP\u2019COM organizes the annual SUP\u2019COM Forum and Open Day, bringing students, engineers and industry guests together.",
     [
-      "Learn visual storytelling",
-      "Document student-led initiatives",
-      "Develop a creative portfolio"
+      "Organize the annual Forum",
+      "Welcome visitors at Open Day",
+      "Develop teamwork and leadership"
     ],
     "media"
   ],
   [
     "sport-club",
-    "Sport Club",
-    "Sports",
-    "Train together and find your team.",
-    "From friendly matches to inter-school tournaments, we make it easy to get active and meet people through sport.",
+    "SUP\u2019Basket",
+    "Basketball",
+    "Play, train and represent SUP\u2019COM.",
+    "SUP\u2019Basket brings students together on the court for training and competitions.",
     [
-      "Make sport accessible to all levels",
-      "Organize regular training sessions",
-      "Represent SUP\u2019COM in student competitions"
+      "Train together",
+      "Welcome players of all levels",
+      "Represent SUP\u2019COM in competitions"
     ],
     "sport"
   ],
   [
-    "green-club",
-    "Green Club",
-    "Sustainability",
-    "Grow a greener campus, one project at a time.",
-    "We bring students together for practical environmental projects, from planting days to resource-saving challenges on campus.",
+    "sc2-club",
+    "SC\xB2",
+    "Cybersecurity",
+    "Learn security through hands-on challenges.",
+    "SUP\u2019COM Cybersecurity Club explores digital security through workshops and capture-the-flag competitions.",
     [
-      "Care for shared campus spaces",
-      "Promote practical sustainability",
-      "Build student-led environmental projects"
+      "Practice cybersecurity skills",
+      "Compete in CTF challenges",
+      "Share security knowledge"
     ],
-    "green"
-  ],
-  [
-    "art-club",
-    "Art Club",
-    "Arts & Culture",
-    "Make space for creativity on campus.",
-    "Our open studio brings together makers, illustrators, and anyone who wants to try something new. Materials and a friendly welcome are always part of the session.",
-    [
-      "Make creative practice accessible",
-      "Share techniques in open studios",
-      "Show student work on campus"
-    ],
-    "art"
+    "cybersecurity"
   ],
   [
     "innovation-club",
-    "Innovation Club",
+    "Enactus SUP\u2019COM",
     "Entrepreneurship",
-    "Turn early ideas into real projects.",
-    "Explore entrepreneurship through idea jams, collaborative prototyping, and peer feedback. Bring a question, a sketch, or a project you want to move forward.",
+    "Turn ideas into social impact.",
+    "Enactus SUP\u2019COM develops entrepreneurial projects with a positive social impact.",
     [
-      "Explore real problems with peers",
-      "Practice pitching and prototyping",
-      "Connect student project teams"
+      "Build sustainable projects",
+      "Practice entrepreneurship",
+      "Create community impact"
     ],
     "innovation"
+  ],
+  [
+    "ieee-supcom",
+    "IEEE SUP\u2019COM",
+    "Student Association",
+    "Connect, learn and grow with IEEE SUP\u2019COM.",
+    "IEEE SUP\u2019COM connects students through technical activities and professional development workshops.",
+    [
+      "Share technical knowledge",
+      "Develop communication skills",
+      "Connect students and professionals"
+    ],
+    "ieee"
   ]
 ];
 var events = [
   [
     "python-workshop",
     1,
-    "Python Workshop",
-    "Workshop",
-    3,
-    14,
-    3,
-    "Room B1",
-    50,
-    "A hands-on introduction to Python. Bring your laptop and write your first scripts with help from Tech Club mentors. We\u2019ll cover variables, loops, and functions, then build a small project together."
+    "SUP\u2019Robots",
+    "Competition",
+    7,
+    9,
+    8,
+    "SUP\u2019COM",
+    460,
+    "SUP\u2019COM hosts the first SUP\u2019Robots competition, bringing students and young robotics enthusiasts together for line-following, all-terrain, fighter and rocket league challenges. Teams will design, test and present their robots, showcasing electronics, programming and mechanics. More than 260 competitors and 200 visitors are expected for a day of technology, creativity, teamwork and practical learning."
   ],
   [
-    "campus-photo-walk",
+    "supcom-forum",
     2,
-    "Campus Photo Walk",
-    "Meetup",
-    6,
-    16,
-    2,
-    "Main entrance",
-    24,
-    "Explore SUP\u2019COM through your lens. We\u2019ll practice framing, light, and composition on a guided walk. A phone camera is all you need."
+    "SUP\u2019COM Forum and Open Day",
+    "Forum",
+    12,
+    9,
+    8,
+    "SUP\u2019COM",
+    300,
+    "Each year, SUP\u2019COM organizes its Forum and Open Day with two days of conferences and panel discussions on current ICT topics. Preparing the events helps students develop teamwork, independence, responsibility and collaboration, essential qualities for future engineers."
   ],
   [
     "inter-school-tournament",
@@ -25482,31 +25482,19 @@ var events = [
     8,
     "Sports complex",
     80,
-    "Cheer on student teams at the inter-school basketball tournament. Check in at the sports complex before the first match."
+    "Cheer on SUP\u2019Basket and other student teams at the inter-school basketball tournament."
   ],
   [
-    "campus-planting-day",
+    "ctf-war",
     4,
-    "Campus Planting Day",
-    "Volunteer",
+    "CTF War",
+    "Competition",
     13,
     10,
-    2,
-    "Campus garden",
-    30,
-    "Help prepare and plant a new corner of the campus garden. Bring comfortable shoes. Tools and gloves will be available."
-  ],
-  [
-    "poster-print-lab",
-    5,
-    "Poster Print Lab",
-    "Workshop",
-    16,
-    15,
-    2,
-    "Creative studio",
-    20,
-    "Make a two-color poster from sketch to print. The Art Club will provide materials and guide beginners through the process."
+    6,
+    "SUP\u2019COM",
+    100,
+    "Join SC\xB2 for CTF War, a cybersecurity challenge where teams solve practical security puzzles."
   ],
   [
     "idea-jam",
@@ -25516,21 +25504,33 @@ var events = [
     22,
     17,
     2,
-    "Innovation lab",
+    "SUP\u2019COM",
     36,
-    "Bring an idea or join a team for a quick design sprint. Each team will sketch a solution and share a two-minute pitch."
+    "Join Enactus SUP\u2019COM to develop and pitch an idea with social impact."
+  ],
+  [
+    "campus-photo-walk",
+    2,
+    "Campus Photo Walk",
+    "Meetup",
+    6,
+    16,
+    2,
+    "SUP\u2019COM",
+    40,
+    "Explore SUP\u2019COM through photography and share the moments that make campus life memorable."
   ],
   [
     "prototype-open-lab",
-    1,
-    "Prototype Open Lab",
-    "Meetup",
-    28,
-    15,
+    7,
+    "Public Speaking Workshop",
+    "Workshop",
+    3,
+    18,
     2,
-    "Electronics lab",
-    30,
-    "Bring a project to the lab for peer feedback and prototyping time. You can also join a group to explore a new idea."
+    "SUP\u2019COM",
+    80,
+    "What makes a speaker worth listening to? The IEEE SUP\u2019COM GRSS\u2013AESS Joint Chapter presents an interactive public speaking workshop with Mohamed Jeljli, a SUP\u2019COM student. Learn the foundations of effective oral communication through voice, body language and audience engagement. Practical tips, exercises and role-play will help you speak with confidence and captivate an audience. Thursday, 10 December 2026 at 6:00 PM."
   ]
 ];
 var clubCategories = [...new Set(clubs.map((club) => club[2]))];
@@ -25540,8 +25540,8 @@ function hashPassword(password, salt = randomBytes(16).toString("hex")) {
 }
 function seed(db2, includeDemo) {
   const insertClub = db2.prepare(`
-    INSERT INTO clubs (slug, name, category, tagline, description, objectives, email, theme)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO clubs (id, slug, name, category, tagline, description, objectives, email, theme)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   for (const [
     slug,
@@ -25553,6 +25553,14 @@ function seed(db2, includeDemo) {
     theme
   ] of clubs) {
     insertClub.run(
+      {
+        "tech-club": 1,
+        "media-club": 2,
+        "sport-club": 3,
+        "sc2-club": 4,
+        "innovation-club": 6,
+        "ieee-supcom": 7
+      }[slug],
       slug,
       name2,
       category,
@@ -25582,6 +25590,8 @@ function seed(db2, includeDemo) {
     const start = /* @__PURE__ */ new Date();
     start.setUTCDate(start.getUTCDate() + days);
     start.setUTCHours(hour - 1, 0, 0, 0);
+    if (slug === "prototype-open-lab")
+      start.setTime(Date.parse("2026-12-10T17:00:00Z"));
     const end = new Date(start.valueOf() + duration * 36e5);
     insertEvent.run(
       slug,
@@ -25600,13 +25610,13 @@ function seed(db2, includeDemo) {
       "INSERT INTO users (name, email, password_hash, program) VALUES (?, ?, ?, ?)"
     );
     const student = user.run(
-      "Alex Student",
+      "Karim Mnasri",
       "student@supconnect.test",
       hashPassword("CampusDemo2026!"),
       "Engineering"
     );
     const manager = user.run(
-      "Sara Ben Salem",
+      "Mohamed Kchaou",
       "manager@supconnect.test",
       hashPassword("CampusDemo2026!"),
       "Engineering"
@@ -25616,17 +25626,85 @@ function seed(db2, includeDemo) {
     ).run((/* @__PURE__ */ new Date()).toISOString(), "student", student.lastInsertRowid);
     db2.prepare(
       "UPDATE users SET email_verified_at=?,portrait=? WHERE id=?"
-    ).run((/* @__PURE__ */ new Date()).toISOString(), "tech-chair", manager.lastInsertRowid);
+    ).run((/* @__PURE__ */ new Date()).toISOString(), "sc2-chair", manager.lastInsertRowid);
     db2.prepare(
-      "INSERT INTO memberships (user_id, club_id) VALUES (?, 1), (?, 1)"
+      "INSERT INTO memberships (user_id, club_id) VALUES (?, 1), (?, 4)"
     ).run(student.lastInsertRowid, manager.lastInsertRowid);
     db2.prepare(
-      "INSERT INTO club_managers (user_id, club_id) VALUES (?, 1)"
+      "INSERT INTO club_managers (user_id, club_id) VALUES (?, 4)"
     ).run(manager.lastInsertRowid);
     db2.prepare(
       "INSERT INTO registrations (user_id, event_id) VALUES (?, 1)"
     ).run(student.lastInsertRowid);
   }
+}
+function migrateCatalog(db2) {
+  if (db2.prepare("PRAGMA user_version").get().user_version >= 8) return;
+  const updateClub = db2.prepare(
+    "UPDATE clubs SET name=?,category=?,tagline=?,description=?,objectives=?,theme=? WHERE slug=?"
+  );
+  for (const [
+    slug,
+    name2,
+    category,
+    tagline,
+    description,
+    objectives,
+    theme
+  ] of clubs) {
+    updateClub.run(
+      name2,
+      category,
+      tagline,
+      description,
+      JSON.stringify(objectives),
+      theme,
+      slug
+    );
+  }
+  if (!db2.prepare("SELECT 1 FROM events WHERE slug='supcom-forum'").get())
+    db2.prepare(
+      "UPDATE events SET slug='supcom-forum' WHERE slug='campus-photo-walk'"
+    ).run();
+  const updateEvent = db2.prepare(
+    "UPDATE events SET title=?,type=?,location=?,capacity=?,description=?,cover_id=? WHERE slug=?"
+  );
+  const coverIds = [
+    "robot-event",
+    "forum-event",
+    "tournament",
+    "ctf-event",
+    "idea-lab",
+    "photo-walk",
+    "ieee-event"
+  ];
+  for (let i = 0; i < events.length; i++) {
+    const [slug, , title, type, , , , location, capacity, description] = events[i];
+    updateEvent.run(
+      title,
+      type,
+      location,
+      capacity,
+      description,
+      coverIds[i],
+      slug
+    );
+  }
+  db2.prepare(
+    "INSERT OR IGNORE INTO events(slug,club_id,title,type,starts_at,ends_at,location,capacity,description,cover_id) VALUES('campus-photo-walk',(SELECT id FROM clubs WHERE slug='media-club'),'Campus Photo Walk','Meetup','2026-12-24T15:00:00.000Z','2026-12-24T17:00:00.000Z','SUP\u2019COM',40,'Explore SUP\u2019COM through photography and share the moments that make campus life memorable.','photo-walk')"
+  ).run();
+  db2.prepare(
+    "UPDATE events SET starts_at='2026-12-10T17:00:00.000Z',ends_at='2026-12-10T19:00:00.000Z' WHERE slug='prototype-open-lab'"
+  ).run();
+  db2.prepare("DELETE FROM events WHERE slug='poster-print-lab'").run();
+  const art = db2.prepare("SELECT id FROM clubs WHERE slug='art-club'").get();
+  if (art) {
+    db2.prepare("DELETE FROM club_managers WHERE club_id=?").run(art.id);
+    db2.prepare("DELETE FROM memberships WHERE club_id=?").run(art.id);
+    db2.prepare("DELETE FROM club_officers WHERE club_id=?").run(art.id);
+    db2.prepare("DELETE FROM clubs WHERE id=?").run(art.id);
+  }
+  db2.exec("PRAGMA user_version = 8");
 }
 
 // server/validation.js
@@ -25767,15 +25845,7 @@ function authentication(db2, { secureCookies, demoAccounts: demoAccounts2, verif
 }
 
 // shared/teasers.js
-var seeded = /* @__PURE__ */ new Set([
-  "python-workshop",
-  "campus-photo-walk",
-  "inter-school-tournament",
-  "campus-planting-day",
-  "poster-print-lab",
-  "idea-jam",
-  "prototype-open-lab"
-]);
+var seeded = /* @__PURE__ */ new Set(["campus-photo-walk"]);
 function teaserFor(slug, version2) {
   if (version2)
     return {
@@ -25787,10 +25857,10 @@ function teaserFor(slug, version2) {
   if (!seeded.has(slug)) return null;
   const base2 = "/media/teasers/" + slug;
   return {
-    src: base2 + ".mp4",
-    poster: base2 + ".webp",
-    captions: base2 + ".vtt",
-    seconds: 10
+    src: base2 + ".mp4?v=177e414da2c5",
+    poster: "/images/campus-photo-walk.png",
+    captions: null,
+    seconds: null
   };
 }
 
@@ -25832,6 +25902,15 @@ var serializeEvent = (row) => row && {
   description: row.description,
   registrationStatus: row.registration_status
 };
+function eventsInDisplayOrder(events2) {
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  return events2.sort((a, b) => {
+    const aUpcoming = a.endsAt > now;
+    const bUpcoming = b.endsAt > now;
+    if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+    return aUpcoming ? a.startsAt.localeCompare(b.startsAt) : b.startsAt.localeCompare(a.startsAt);
+  });
+}
 function catalog(db2) {
   return {
     clubs: () => db2.prepare(`${clubSelect} ORDER BY c.id`).all().map(serializeClub),
@@ -25847,8 +25926,10 @@ function catalog(db2) {
       `${clubSelect}
       JOIN club_managers manager ON manager.club_id = c.id WHERE manager.user_id = ? ORDER BY c.name`
     ).all(userId).map(serializeClub),
-    events: () => db2.prepare(`${eventSelect} WHERE e.starts_at > ? ORDER BY e.starts_at`).all((/* @__PURE__ */ new Date()).toISOString()).map(serializeEvent),
-    clubEvents: (clubId) => db2.prepare(`${eventSelect} WHERE c.id = ? ORDER BY e.starts_at`).all(clubId).map(serializeEvent),
+    events: () => eventsInDisplayOrder(db2.prepare(eventSelect).all().map(serializeEvent)),
+    clubEvents: (clubId) => eventsInDisplayOrder(
+      db2.prepare(`${eventSelect} WHERE c.id = ?`).all(clubId).map(serializeEvent)
+    ),
     event: (slug) => serializeEvent(db2.prepare(`${eventSelect} WHERE e.slug = ?`).get(slug)),
     savedEvents: (userId) => db2.prepare(
       `${eventSelect}
@@ -25870,12 +25951,12 @@ import { DatabaseSync } from "node:sqlite";
 
 // server/community.js
 var officers = {
-  tech: ["Sara Ben Salem", "Youssef Gharbi"],
-  media: ["Mariem Mansour", "Aziz Trabelsi"],
-  sport: ["Rayan Ben Amor", "In\xE8s Bouaziz"],
-  green: ["Nour Guesmi", "Mehdi Chaabane"],
-  art: ["Asma Ayadi", "Amine Jelassi"],
-  innovation: ["Sami Khemiri", "Eya Ferjani"]
+  tech: ["Mohamed Yassine Mansour", "Mahdi Maati", "Ahmed El Behi"],
+  media: ["Mohamed Amine Trabelsi", "Rami Mabrouk", "Mohamed Batti"],
+  sport: ["Karim Mansour", "Fedi Jelassi"],
+  cybersecurity: ["Mohamed Kchaou", "Salem Essid"],
+  innovation: ["Ameni Kharrat", "Yassmine Sellami"],
+  ieee: ["Mohamed Jeljli", "Mohamed Amine Messai"]
 };
 function extendCommunity(db2) {
   const fields = db2.prepare("PRAGMA table_info(users)").all();
@@ -25976,7 +26057,7 @@ function seedOfficers(db2) {
         club.id,
         i,
         name2,
-        i === 0 ? "Chair" : "Vice Chair",
+        i === 0 ? "Chair" : i === 1 ? "Vice Chair" : "Secretary",
         club.theme + (i === 0 ? "-chair" : "-vice")
       )
     );
@@ -26041,7 +26122,200 @@ function openDatabase(path3, includeDemo = true) {
     }
     extendCommunity(db2);
     if (!db2.prepare("SELECT 1 FROM clubs LIMIT 1").get()) seed(db2, includeDemo);
+    migrateCatalog(db2);
+    if (db2.prepare("PRAGMA user_version").get().user_version < 11) {
+      db2.prepare(
+        `INSERT OR IGNORE INTO clubs(slug,name,category,tagline,description,objectives,email,theme) VALUES('ieee-supcom','IEEE SUP\u2019COM','Student Association','Connect, learn and grow with IEEE SUP\u2019COM.','IEEE SUP\u2019COM connects students through technical activities and professional development workshops.','["Share technical knowledge","Develop communication skills","Connect students and professionals"]','ieee-supcom@example.test','ieee')`
+      ).run();
+      db2.prepare(
+        "UPDATE events SET club_id=(SELECT id FROM clubs WHERE slug='ieee-supcom') WHERE slug='prototype-open-lab'"
+      ).run();
+      db2.exec("PRAGMA user_version = 11");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 12) {
+      db2.prepare(
+        `UPDATE clubs SET category='Student Association',tagline='Connect, learn and grow with IEEE SUP\u2019COM.',objectives='["Share technical knowledge","Develop communication skills","Connect students and professionals"]' WHERE slug='ieee-supcom'`
+      ).run();
+      db2.exec("PRAGMA user_version = 12");
+    }
     seedOfficers(db2);
+    if (db2.prepare("PRAGMA user_version").get().user_version < 13) {
+      db2.prepare(
+        "UPDATE users SET name='Karim Mnasri' WHERE email='student@supconnect.test'"
+      ).run();
+      db2.prepare(
+        "UPDATE users SET name='Mohamed Kchaou',portrait='green-chair' WHERE email='manager@supconnect.test'"
+      ).run();
+      const manager = db2.prepare("SELECT id FROM users WHERE email='manager@supconnect.test'").get();
+      const cyber = db2.prepare("SELECT id FROM clubs WHERE slug='green-club'").get();
+      const robot = db2.prepare("SELECT id FROM clubs WHERE slug='tech-club'").get();
+      if (manager && cyber) {
+        db2.prepare(
+          "DELETE FROM club_managers WHERE user_id=? AND club_id<>?"
+        ).run(manager.id, cyber.id);
+        db2.prepare(
+          "INSERT OR IGNORE INTO club_managers(user_id,club_id) VALUES(?,?)"
+        ).run(manager.id, cyber.id);
+        if (robot)
+          db2.prepare(
+            "DELETE FROM memberships WHERE user_id=? AND club_id=?"
+          ).run(manager.id, robot.id);
+        db2.prepare(
+          "INSERT OR IGNORE INTO memberships(user_id,club_id) VALUES(?,?)"
+        ).run(manager.id, cyber.id);
+      }
+      const officerUpsert = db2.prepare(`INSERT INTO club_officers(club_id,position,name,role,portrait)
+        VALUES(?,?,?,?,?) ON CONFLICT(club_id,position) DO UPDATE SET name=excluded.name,role=excluded.role`);
+      for (const club of db2.prepare("SELECT id,theme FROM clubs").all()) {
+        const names = officers[club.theme];
+        if (!names) continue;
+        names.forEach(
+          (name2, position) => officerUpsert.run(
+            club.id,
+            position,
+            name2,
+            position === 0 ? "Chair" : position === 1 ? "Vice Chair" : "Secretary",
+            club.theme + (position === 0 ? "-chair" : position === 1 ? "-vice" : "-secretary")
+          )
+        );
+      }
+      db2.exec("PRAGMA user_version = 13");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 14) {
+      db2.prepare(
+        "UPDATE club_officers SET name='Mohamed Kchaou' WHERE club_id=(SELECT id FROM clubs WHERE slug='green-club') AND position=1 AND name='Mohamed Amine Messai'"
+      ).run();
+      db2.exec("PRAGMA user_version = 14");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 15) {
+      const update = db2.prepare(
+        "UPDATE club_officers SET name=?,role=? WHERE club_id=(SELECT id FROM clubs WHERE slug='green-club') AND position=?"
+      );
+      update.run("Mohamed Kchaou", "Chair", 0);
+      update.run("Salem Essid", "Vice Chair", 1);
+      db2.exec("PRAGMA user_version = 15");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 16) {
+      db2.prepare(
+        `UPDATE events
+         SET starts_at = strftime('%Y-%m-%dT%H:%M:%fZ', starts_at, '+14 days'),
+             ends_at = strftime('%Y-%m-%dT%H:%M:%fZ', ends_at, '+14 days')
+         WHERE slug IN ('supcom-forum', 'inter-school-tournament',
+                        'campus-photo-walk', 'campus-planting-day', 'idea-jam')`
+      ).run();
+      db2.exec("PRAGMA user_version = 16");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 17) {
+      db2.prepare(
+        "UPDATE events SET starts_at='2026-12-31T15:00:00.000Z', ends_at='2026-12-31T17:00:00.000Z' WHERE slug='supcom-forum'"
+      ).run();
+      db2.exec("PRAGMA user_version = 17");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 18) {
+      const existingDemoManager = db2.prepare("SELECT id FROM users WHERE email='manager@supconnect.test'").get();
+      if (existingDemoManager) {
+        const managerAccounts = [
+          [
+            "Mohamed Yassine Mansour",
+            "mohamed.yassine.mansour@supconnect.test",
+            "tech-chair",
+            "tech-club"
+          ],
+          [
+            "Mohamed Amine Trabelsi",
+            "mohamed.amine.trabelsi@supconnect.test",
+            "media-chair",
+            "media-club"
+          ],
+          [
+            "Karim Mansour",
+            "karim.mansour@supconnect.test",
+            "sport-chair",
+            "sport-club"
+          ],
+          [
+            "Ameni Kharrat",
+            "ameni.kharrat@supconnect.test",
+            "innovation-chair",
+            "innovation-club"
+          ],
+          [
+            "Mohamed Jeljli",
+            "mohamed.jeljli@supconnect.test",
+            "ieee-chair",
+            "ieee-supcom"
+          ]
+        ];
+        for (const [name2, email, portrait] of managerAccounts) {
+          db2.prepare(
+            "INSERT OR IGNORE INTO users(name,email,password_hash,email_verified_at,portrait,program) VALUES(?,?,?,?,?,?)"
+          ).run(
+            name2,
+            email,
+            hashPassword("CampusDemo2026!"),
+            (/* @__PURE__ */ new Date()).toISOString(),
+            portrait,
+            "Engineering"
+          );
+        }
+        const assign2 = db2.prepare(
+          `INSERT OR IGNORE INTO club_managers(user_id,club_id)
+           SELECT u.id,c.id FROM users u,clubs c WHERE u.email=? AND c.slug=?`
+        );
+        for (const [, email, , slug] of managerAccounts) assign2.run(email, slug);
+        assign2.run("manager@supconnect.test", "sc2-club");
+      }
+      db2.exec("PRAGMA user_version = 18");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 19) {
+      db2.prepare(
+        "UPDATE clubs SET slug='sc2-club',email='sc2@example.test',theme='cybersecurity' WHERE slug='green-club'"
+      ).run();
+      db2.prepare(
+        "UPDATE users SET portrait='sc2-chair' WHERE email='manager@supconnect.test'"
+      ).run();
+      db2.prepare(
+        "UPDATE club_officers SET portrait=replace(portrait,'green-','sc2-') WHERE club_id=(SELECT id FROM clubs WHERE slug='sc2-club')"
+      ).run();
+      db2.exec("PRAGMA user_version = 19");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 20) {
+      const setEventTime = db2.prepare(
+        "UPDATE events SET starts_at=?, ends_at=? WHERE slug=?"
+      );
+      for (const [slug, start, end] of [
+        [
+          "inter-school-tournament",
+          "2027-01-04T08:00:00.000Z",
+          "2027-01-04T16:00:00.000Z"
+        ],
+        [
+          "campus-photo-walk",
+          "2027-01-07T15:00:00.000Z",
+          "2027-01-07T17:00:00.000Z"
+        ],
+        [
+          "campus-planting-day",
+          "2027-01-08T09:00:00.000Z",
+          "2027-01-08T11:00:00.000Z"
+        ],
+        ["idea-jam", "2027-01-17T16:00:00.000Z", "2027-01-17T18:00:00.000Z"]
+      ])
+        setEventTime.run(start, end, slug);
+      db2.prepare(
+        "UPDATE notifications SET link=replace(link,'/clubs/green-club','/clubs/sc2-club') WHERE link LIKE '/clubs/green-club%'"
+      ).run();
+      db2.exec("PRAGMA user_version = 20");
+    }
+    if (db2.prepare("PRAGMA user_version").get().user_version < 21) {
+      db2.prepare(
+        "UPDATE events SET slug='ctf-war' WHERE slug='campus-planting-day' AND NOT EXISTS (SELECT 1 FROM events WHERE slug='ctf-war')"
+      ).run();
+      db2.prepare(
+        "UPDATE notifications SET link=replace(link,'/events/campus-planting-day','/events/ctf-war') WHERE link LIKE '/events/campus-planting-day%'"
+      ).run();
+      db2.exec("PRAGMA user_version = 21");
+    }
   });
   return db2;
 }
@@ -39767,8 +40041,8 @@ function photo(id, title, alt, square = false) {
 var collections = {
   tech: [
     photo(
-      "tech",
-      "Robotics lab",
+      "robot-event",
+      "SUP\u2019Robots competition",
       "Students working together on a small wheeled robot",
       true
     ),
@@ -39778,22 +40052,18 @@ var collections = {
       "Two students developing a program together on a laptop"
     ),
     photo(
-      "hardware",
-      "Prototype bench",
-      "Students testing a wired prototype under a work lamp"
+      "ieee-event",
+      "Public speaking workshop",
+      "IEEE SUP\u2019COM public speaking workshop"
     )
   ],
   media: [
-    photo(
-      "media",
-      "Behind the lens",
-      "A student photographer looking through her camera",
-      true
-    ),
+    photo("media", "Team SUP\u2019COM", "Team SUP\u2019COM logo", true),
+    photo("forum-event", "SUP\u2019COM Forum", "SUP\u2019COM Forum event"),
     photo(
       "photo-walk",
-      "Campus photo walk",
-      "Students choosing a composition on a sunny campus walkway"
+      "Campus Photo Walk",
+      "SUP\u2019COM campus during the photo walk"
     ),
     photo(
       "editing-suite",
@@ -39803,9 +40073,9 @@ var collections = {
   ],
   sport: [
     photo(
-      "sport",
-      "On the court",
-      "Student basketball players moving down the court",
+      "sup-basket",
+      "SUP\u2019Basket team",
+      "SUP\u2019Basket players together on the campus court",
       true
     ),
     photo(
@@ -39814,36 +40084,13 @@ var collections = {
       "A basketball player reaching up for a layup during a match"
     )
   ],
-  green: [
-    photo(
-      "green",
-      "Growing together",
-      "Students planting a young tree in the soil",
-      true
-    ),
-    photo(
-      "garden",
-      "Campus garden",
-      "A group of students planting herbs in a sunny garden"
-    )
-  ],
-  art: [
-    photo(
-      "art",
-      "Open studio",
-      "Art students working on a print together",
-      true
-    ),
-    photo(
-      "print-studio",
-      "Print workshop",
-      "Students screen-printing vermilion and blue shapes on paper"
-    )
+  cybersecurity: [
+    photo("ctf-event", "CTF War", "Cybersecurity competition at SUP\u2019COM", true)
   ],
   innovation: [
     photo(
       "innovation",
-      "Around the table",
+      "Enactus SUP\u2019COM",
       "Students sketching and sharing ideas at a worktable",
       true
     ),
@@ -39860,8 +40107,8 @@ function clubPhotos(theme) {
 var campusGallery = [
   campusPhoto,
   collections.tech[1],
-  collections.media[1],
-  collections.art[1]
+  photo("photo-walk", "Campus Photo Walk", "Students on a campus photo walk"),
+  collections.innovation[0]
 ];
 
 // server/management.js
@@ -40096,7 +40343,7 @@ function createApp(db2, {
     res.json({
       club,
       officers: data.officers(club.id),
-      events: data.clubEvents(club.id).filter((event) => event.startsAt > (/* @__PURE__ */ new Date()).toISOString())
+      events: data.clubEvents(club.id)
     });
   });
   api.get(
@@ -40274,10 +40521,10 @@ var app = createApp(db, {
 });
 var port = Number(process.env.PORT || 3001);
 var host = process.env.HOST || "127.0.0.1";
-var server = app.listen(port, host, (error) => {
-  if (error) {
+var server = app.listen(port, host, (error2) => {
+  if (error2) {
     console.error(
-      `SUP\u2019CONNECT could not start on ${host}:${port}: ${error.message}`
+      `SUP\u2019CONNECT could not start on ${host}:${port}: ${error2.message}`
     );
     db.close();
     process.exitCode = 1;

@@ -6,7 +6,7 @@ import '@fontsource/barlow-condensed/latin-800.css'
 import './assets/base.css'
 import './assets/editorial.css'
 import './assets/workspace.css'
-import './assets/site.css'
+import './assets/forum.css'
 import App from './App.vue'
 import { router } from './router/index.js'
 

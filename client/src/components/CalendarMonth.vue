@@ -117,6 +117,7 @@ watch(month, () => {
           :key="event.id"
           :event="event"
           :show-image="false"
+          show-finished
         />
         <p class="plain-empty" v-if="!shown.length">
           No events match this {{ selected ? 'day' : 'month' }}.

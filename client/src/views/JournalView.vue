@@ -28,7 +28,7 @@ function cover(story) {
     kicker="From the clubrooms"
     title="Campus"
     accent="journal."
-    description="Short films and illustrated field guides from the worlds of photography, engineering and print."
+    description="Short films and illustrated field guides from the worlds of student events, robotics and cybersecurity."
   />
   <div class="shell journal-index">
     <nav class="switcher" aria-label="Filter the journal">

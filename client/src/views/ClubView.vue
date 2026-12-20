@@ -120,7 +120,7 @@ async function toggleMembership() {
               </div>
               <div class="info-line">
                 <CalendarDays :size="20" />{{
-                  plural(data.events.length, 'upcoming event')
+                  plural(data.events.length, 'club event')
                 }}
               </div>
               <button
@@ -185,7 +185,7 @@ async function toggleMembership() {
               ><span class="ruled-link">Read the field guide</span>
             </RouterLink>
             <section class="detail-events">
-              <div class="section-heading"><h2>Upcoming club events</h2></div>
+              <div class="section-heading"><h2>Club events</h2></div>
               <div v-if="data.events.length" class="event-list">
                 <EventRow
                   v-for="event in data.events"
@@ -196,7 +196,7 @@ async function toggleMembership() {
               </div>
               <EmptyState
                 v-else
-                title="No upcoming club events"
+                title="No club events"
                 description="Check back for new events."
               />
             </section>

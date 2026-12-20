@@ -1,14 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
-import {
-  Aperture,
-  Cpu,
-  PenTool,
-  Leaf,
-  Trophy,
-  Lightbulb,
-  Check,
-} from '@lucide/vue'
+import { Aperture, Cpu, Trophy, Lightbulb, Check } from '@lucide/vue'
 import ClubCard from '../components/ClubCard.vue'
 import DirectoryHeader from '../components/DirectoryHeader.vue'
 import ResourceState from '../components/ResourceState.vue'
@@ -18,24 +10,33 @@ const questions = [
   {
     title: 'What would you like to do?',
     choices: [
-      { label: 'Build something', icon: Cpu, tags: ['tech', 'innovation'] },
-      { label: 'Tell a story', icon: Aperture, tags: ['media', 'art'] },
-      { label: 'Get moving', icon: Trophy, tags: ['sport', 'green'] },
-      { label: 'Work outdoors', icon: Leaf, tags: ['green', 'media'] },
+      { label: 'Build and experiment', icon: Cpu, tags: ['tech', 'ieee'] },
+      {
+        label: 'Organize and connect',
+        icon: Aperture,
+        tags: ['media', 'innovation'],
+      },
+      { label: 'Play basketball', icon: Trophy, tags: ['sport'] },
+      { label: 'Explore cybersecurity', icon: Cpu, tags: ['green'] },
     ],
   },
   {
-    title: 'Pick a tool for the afternoon.',
+    title: 'Pick an activity.',
     choices: [
-      { label: 'A camera', icon: Aperture, tags: ['media'] },
-      { label: 'A prototype kit', icon: Cpu, tags: ['tech'] },
-      { label: 'Ink and paper', icon: PenTool, tags: ['art'] },
-      { label: 'A sketch board', icon: Lightbulb, tags: ['innovation'] },
-      { label: 'A pair of trainers', icon: Trophy, tags: ['sport'] },
-      { label: 'A garden trowel', icon: Leaf, tags: ['green'] },
+      { label: 'Plan an event', icon: Aperture, tags: ['media'] },
+      { label: 'Build a robot', icon: Cpu, tags: ['tech'] },
+      { label: 'Solve a CTF challenge', icon: Cpu, tags: ['green'] },
+      {
+        label: 'Develop a social project',
+        icon: Lightbulb,
+        tags: ['innovation'],
+      },
+      { label: 'Train with a team', icon: Trophy, tags: ['sport'] },
+      { label: 'Join a technical workshop', icon: Cpu, tags: ['ieee'] },
     ],
   },
 ]
+
 const answers = ref([null, null]),
   step = ref(0)
 const matches = computed(() => {

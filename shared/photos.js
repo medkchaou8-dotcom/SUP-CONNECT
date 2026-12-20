@@ -22,8 +22,8 @@ function photo(id, title, alt, square = false) {
 const collections = {
   tech: [
     photo(
-      'tech',
-      'Robotics lab',
+      'robot-event',
+      'SUP’Robots competition',
       'Students working together on a small wheeled robot',
       true,
     ),
@@ -33,22 +33,18 @@ const collections = {
       'Two students developing a program together on a laptop',
     ),
     photo(
-      'hardware',
-      'Prototype bench',
-      'Students testing a wired prototype under a work lamp',
+      'ieee-event',
+      'Public speaking workshop',
+      'IEEE SUP’COM public speaking workshop',
     ),
   ],
   media: [
-    photo(
-      'media',
-      'Behind the lens',
-      'A student photographer looking through her camera',
-      true,
-    ),
+    photo('media', 'Team SUP’COM', 'Team SUP’COM logo', true),
+    photo('forum-event', 'SUP’COM Forum', 'SUP’COM Forum event'),
     photo(
       'photo-walk',
-      'Campus photo walk',
-      'Students choosing a composition on a sunny campus walkway',
+      'Campus Photo Walk',
+      'SUP’COM campus during the photo walk',
     ),
     photo(
       'editing-suite',
@@ -58,9 +54,9 @@ const collections = {
   ],
   sport: [
     photo(
-      'sport',
-      'On the court',
-      'Student basketball players moving down the court',
+      'sup-basket',
+      'SUP’Basket team',
+      'SUP’Basket players together on the campus court',
       true,
     ),
     photo(
@@ -69,36 +65,13 @@ const collections = {
       'A basketball player reaching up for a layup during a match',
     ),
   ],
-  green: [
-    photo(
-      'green',
-      'Growing together',
-      'Students planting a young tree in the soil',
-      true,
-    ),
-    photo(
-      'garden',
-      'Campus garden',
-      'A group of students planting herbs in a sunny garden',
-    ),
-  ],
-  art: [
-    photo(
-      'art',
-      'Open studio',
-      'Art students working on a print together',
-      true,
-    ),
-    photo(
-      'print-studio',
-      'Print workshop',
-      'Students screen-printing vermilion and blue shapes on paper',
-    ),
+  cybersecurity: [
+    photo('ctf-event', 'CTF War', 'Cybersecurity competition at SUP’COM', true),
   ],
   innovation: [
     photo(
       'innovation',
-      'Around the table',
+      'Enactus SUP’COM',
       'Students sketching and sharing ideas at a worktable',
       true,
     ),
@@ -117,12 +90,12 @@ export function clubPhotos(theme) {
 // Older databases and API clients can omit a cover. Give each seeded event its
 // own image, and give new events a relevant cover from their organizer's set.
 const seedCovers = {
-  'python-workshop': 'coding',
-  'prototype-open-lab': 'hardware',
+  'python-workshop': 'robot-event',
+  'prototype-open-lab': 'ieee-event',
   'campus-photo-walk': 'photo-walk',
+  'supcom-forum': 'forum-event',
   'inter-school-tournament': 'tournament',
-  'campus-planting-day': 'garden',
-  'poster-print-lab': 'print-studio',
+  'ctf-war': 'ctf-event',
   'idea-jam': 'idea-lab',
 }
 
@@ -135,6 +108,6 @@ export function eventPhoto(event) {
 export const campusGallery = [
   campusPhoto,
   collections.tech[1],
-  collections.media[1],
-  collections.art[1],
+  photo('photo-walk', 'Campus Photo Walk', 'Students on a campus photo walk'),
+  collections.innovation[0],
 ]

@@ -16,7 +16,13 @@ const featured = computed(() =>
     .map((t) => clubs.data.value?.clubs.find((c) => c.theme === t))
     .filter(Boolean),
 )
-const upcoming = computed(() => events.data.value?.events.slice(0, 3) || [])
+const upcoming = computed(
+  () =>
+    events.data.value?.events
+      .filter((event) => new Date(event.startsAt) > new Date())
+      .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt))
+      .slice(0, 3) || [],
+)
 const next = computed(() => upcoming.value[0])
 const shots = [coverPhoto, campusGallery[0], campusGallery[3], campusGallery[1]]
 </script>

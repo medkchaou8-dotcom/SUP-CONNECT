@@ -1,11 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import { eventPhoto } from '../services/photos.js'
+import { imagePath } from '../services/format.js'
 const props = defineProps({ event: { type: Object, required: true } })
 const poster = computed(
-  () =>
-    props.event.teaser?.poster ||
-    '/images/' + eventPhoto(props.event).id + '.webp',
+  () => props.event.teaser?.poster || imagePath(eventPhoto(props.event).id),
 )
 </script>
 <template>

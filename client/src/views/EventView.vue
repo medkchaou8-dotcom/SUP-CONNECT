@@ -22,6 +22,7 @@ import {
   dateParts,
   fullDate,
   imagePath,
+  isFinished,
   isUpcoming,
   plural,
   timeRange,
@@ -207,7 +208,9 @@ async function toggleRegistration() {
               {{
                 isUpcoming(event)
                   ? plural(event.available, 'spot') + ' available'
-                  : 'This event has started'
+                  : isFinished(event)
+                    ? 'Event finished'
+                    : 'This event has started'
               }}
             </div>
             <span v-if="registered" class="chip chip-success">Registered</span>

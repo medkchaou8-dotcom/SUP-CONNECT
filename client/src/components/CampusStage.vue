@@ -3,6 +3,7 @@ import ActivityPhoto from './ActivityPhoto.vue'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { sceneFor } from '../services/scenes.js'
+import { imagePath } from '../services/format.js'
 const route = useRoute(),
   stage = ref(null)
 const scene = computed(() => sceneFor(route))
@@ -50,7 +51,7 @@ onBeforeUnmount(() => {
       >
         <picture
           ><ActivityPhoto
-            :src="'/images/' + scene.image + '.webp'"
+            :src="imagePath(scene.image)"
             :photo-width="1600"
             :srcset="
               scene.image === 'campus-night'

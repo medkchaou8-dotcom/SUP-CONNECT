@@ -10,7 +10,7 @@ const props = defineProps({
 })
 const cover = computed(() => {
   const photos = clubPhotos(props.club.theme)
-  return photos[props.club.theme === 'tech' ? 2 : 1] || photos[0]
+  return photos[0]
 })
 </script>
 <template>

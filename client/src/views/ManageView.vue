@@ -7,7 +7,13 @@ import EmptyState from '../components/EmptyState.vue'
 import FormFeedback from '../components/FormFeedback.vue'
 import ResourceState from '../components/ResourceState.vue'
 import { api } from '../services/api.js'
-import { fullDate, isUpcoming, plural, time } from '../services/format.js'
+import {
+  fullDate,
+  isFinished,
+  isUpcoming,
+  plural,
+  time,
+} from '../services/format.js'
 import { useResource } from '../services/useResource.js'
 
 const route = useRoute()
@@ -153,7 +159,13 @@ async function deleteEvent(event) {
               <p>{{ fullDate(event.startsAt) }} · {{ time(event.startsAt) }}</p>
               <p>
                 {{ plural(event.capacity - event.available, 'registration') }} ·
-                {{ isUpcoming(event) ? 'Upcoming' : 'Started' }}
+                {{
+                  isUpcoming(event)
+                    ? 'Upcoming'
+                    : isFinished(event)
+                      ? 'Finished'
+                      : 'In progress'
+                }}
               </p>
             </div>
             <div class="management-event-actions">

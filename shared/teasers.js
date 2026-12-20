@@ -1,12 +1,4 @@
-const seeded = new Set([
-  'python-workshop',
-  'campus-photo-walk',
-  'inter-school-tournament',
-  'campus-planting-day',
-  'poster-print-lab',
-  'idea-jam',
-  'prototype-open-lab',
-])
+const seeded = new Set(['campus-photo-walk'])
 export function teaserFor(slug, version) {
   if (version)
     return {
@@ -18,9 +10,9 @@ export function teaserFor(slug, version) {
   if (!seeded.has(slug)) return null
   const base = '/media/teasers/' + slug
   return {
-    src: base + '.mp4',
-    poster: base + '.webp',
-    captions: base + '.vtt',
-    seconds: 10,
+    src: base + '.mp4?v=177e414da2c5',
+    poster: '/images/campus-photo-walk.png',
+    captions: null,
+    seconds: null,
   }
 }

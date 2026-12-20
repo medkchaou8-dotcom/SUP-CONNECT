@@ -27,8 +27,5 @@ defineProps({ officers: Array })
         </section>
       </article>
     </div>
-    <p v-if="officers.some((p) => !p.photoVersion)" class="roster-note">
-      The initial roster uses sample names.
-    </p>
   </section>
 </template>

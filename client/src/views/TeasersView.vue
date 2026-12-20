@@ -70,7 +70,7 @@ const selected = computed(
       </div>
       <EmptyState
         v-else
-        title="No upcoming teasers"
+        title="No teasers available"
         description="New previews appear here when clubs publish them."
     /></ResourceState>
   </section>

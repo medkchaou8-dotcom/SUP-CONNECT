@@ -1,7 +1,7 @@
 const home = { image: 'campus-night', focus: '64% 52%' }
 
 const sectionScenes = {
-  clubs: { image: 'hardware', focus: '69% 51%', title: 'Robotics lab' },
+  clubs: { image: 'robot-event', focus: '69% 51%', title: 'Robotics lab' },
   events: { image: 'tournament', focus: '61% 40%', title: 'Sports court' },
   teasers: { image: 'editing-suite', focus: '68% 56%', title: 'Editing suite' },
   journal: { image: 'photo-walk', focus: '66% 40%', title: 'Photo walk' },
@@ -19,21 +19,21 @@ const sectionScenes = {
   contact: { image: 'campus', focus: '55% 60%', title: 'Main entrance' },
 }
 const themes = {
-  tech: 'hardware',
-  media: 'photo-walk',
-  art: 'print-studio',
-  green: 'garden',
+  tech: 'robot-event',
+  media: 'forum-event',
+  cybersecurity: 'ctf-event',
   sport: 'tournament',
   innovation: 'idea-lab',
+  ieee: 'ieee-event',
 }
 const eventImages = {
-  'python-workshop': 'coding',
+  'python-workshop': 'robot-event',
   'campus-photo-walk': 'photo-walk',
+  'supcom-forum': 'forum-event',
   'inter-school-tournament': 'tournament',
-  'campus-planting-day': 'garden',
-  'poster-print-lab': 'print-studio',
+  'ctf-war': 'ctf-event',
   'idea-jam': 'idea-lab',
-  'prototype-open-lab': 'hardware',
+  'prototype-open-lab': 'ieee-event',
 }
 export function sceneFor(route) {
   const section = route.path.split('/')[1]
@@ -64,9 +64,9 @@ export function sceneFor(route) {
       ...scene,
       image:
         {
-          'read-the-light': 'cover',
-          'ink-on-paper': 'print-studio',
-          'build-one-thing': 'hardware',
+          'supcom-forum': 'forum-event',
+          'sup-robots': 'robot-event',
+          'ctf-war': 'ctf-event',
         }[route.params.slug] || 'photo-walk',
     }
   if (section === 'dashboard' && route.name !== 'dashboard')
@@ -79,11 +79,11 @@ export function sceneFor(route) {
           notifications: 'photo-walk',
           'my-clubs': 'idea-lab',
           registrations: 'tournament',
-          manage: 'hardware',
+          manage: 'robot-event',
           'create-event': 'idea-lab',
-          'edit-event': 'print-studio',
-          participants: 'tech',
-        }[route.name] || 'hardware',
+          'edit-event': 'ieee-event',
+          participants: 'robot-event',
+        }[route.name] || 'robot-event',
     }
   return scene
 }

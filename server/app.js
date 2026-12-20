@@ -79,9 +79,7 @@ export function createApp(
     res.json({
       club,
       officers: data.officers(club.id),
-      events: data
-        .clubEvents(club.id)
-        .filter((event) => event.startsAt > new Date().toISOString()),
+      events: data.clubEvents(club.id),
     })
   })
   api.get('/events', (_req, res) =>

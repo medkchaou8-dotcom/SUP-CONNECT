@@ -1,22 +1,14 @@
 <script setup>
 import { computed } from 'vue'
-import {
-  Aperture,
-  Cpu,
-  Trophy,
-  Leaf,
-  Palette,
-  Lightbulb,
-  Stamp,
-} from '@lucide/vue'
+import { Aperture, Cpu, Trophy, Lightbulb, Stamp } from '@lucide/vue'
 const props = defineProps({ dashboard: Object })
 const entries = [
-  ['tech-club', 'Tech', Cpu],
-  ['media-club', 'Media', Aperture],
-  ['sport-club', 'Sport', Trophy],
-  ['green-club', 'Green', Leaf],
-  ['art-club', 'Art', Palette],
-  ['innovation-club', 'Innovation', Lightbulb],
+  ['tech-club', 'SUP’Robot', Cpu],
+  ['media-club', 'Team SUP’COM', Aperture],
+  ['sport-club', 'SUP’Basket', Trophy],
+  ['sc2-club', 'SC²', Cpu],
+  ['innovation-club', 'Enactus', Lightbulb],
+  ['ieee-supcom', 'IEEE SUP’COM', Cpu],
 ]
 const visited = computed(
   () =>

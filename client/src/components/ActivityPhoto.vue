@@ -10,13 +10,17 @@ const props = defineProps({
 })
 
 const failed = ref(false)
-watch(() => props.src, () => (failed.value = false))
+watch(
+  () => props.src,
+  () => (failed.value = false),
+)
 const online = computed(() => onlinePhoto(props.src, props.photoWidth))
 const useOnline = computed(() => online.value && !failed.value)
 const onlineSrcset = computed(() =>
   props.srcset?.replace(
     /(\/images\/\S+) (\d+)w/g,
-    (_, path, width) => `${onlinePhoto(path, Number(width))?.src || path} ${width}w`,
+    (_, path, width) =>
+      `${onlinePhoto(path, Number(width))?.src || path} ${width}w`,
   ),
 )
 </script>

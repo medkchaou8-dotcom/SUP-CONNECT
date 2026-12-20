@@ -6,7 +6,8 @@ import DirectoryHeader from '../components/DirectoryHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
 import EventRow from '../components/EventRow.vue'
 import ResourceState from '../components/ResourceState.vue'
-import { localDateTime, plural } from '../services/format.js'
+import { plural } from '../services/format.js'
+import { filterEvents } from '../services/eventFilters.js'
 import { useResource } from '../services/useResource.js'
 
 const { data, loading, error, refresh } = useResource('/events')
@@ -16,26 +17,14 @@ const club = ref('')
 const type = ref('')
 const period = ref('')
 
-const events = computed(() => {
-  const term = search.value.trim().toLowerCase()
-  const now = new Date()
-  const month = localDateTime(now).slice(0, 7)
-  const weekEnd = now.valueOf() + 7 * 86400000
-  return (data.value?.events ?? []).filter((event) => {
-    if (club.value && club.value !== event.clubSlug) return false
-    if (type.value && type.value !== event.type) return false
-    if (period.value === 'week' && Date.parse(event.startsAt) > weekEnd)
-      return false
-    if (
-      period.value === 'month' &&
-      !localDateTime(event.startsAt).startsWith(month)
-    )
-      return false
-    return [event.title, event.clubName, event.location].some((value) =>
-      value.toLowerCase().includes(term),
-    )
-  })
-})
+const events = computed(() =>
+  filterEvents(data.value?.events ?? [], {
+    search: search.value,
+    club: club.value,
+    type: type.value,
+    period: period.value,
+  }),
+)
 
 function clearFilters() {
   search.value = club.value = type.value = period.value = ''
@@ -125,11 +114,12 @@ function clearFilters() {
           :key="event.id"
           :event="event"
           heading-tag="h2"
+          show-finished
         />
       </div>
       <EmptyState
         v-else
-        title="No upcoming events match"
+        title="No events match"
         description="Adjust your filters or check back for new events."
       />
     </ResourceState>

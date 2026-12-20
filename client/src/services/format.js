@@ -45,6 +45,8 @@ export const timeRange = (start, end) => {
 }
 export const isUpcoming = (event) =>
   new Date(event.startsAt).valueOf() > Date.now()
+export const isFinished = (event) =>
+  new Date(event.endsAt).valueOf() <= Date.now()
 export const initials = (name) =>
   name
     .trim()
@@ -56,7 +58,9 @@ export const initials = (name) =>
 export const plural = (count, one, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`
 export const imagePath = (theme, small = false) =>
-  `/images/${theme}${small ? '-small' : ''}.webp`
+  theme === 'photo-walk'
+    ? `/images/campus-photo-walk${small ? '-small' : ''}.png`
+    : `/images/${{ tech: 'robot-event', cybersecurity: 'ctf-event', sport: 'sup-basket' }[theme] || theme}${small ? '-small' : ''}.webp`
 
 export function localDateTime(value) {
   const parts = Object.fromEntries(

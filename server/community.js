@@ -1,10 +1,10 @@
 export const officers = {
-  tech: ['Sara Ben Salem', 'Youssef Gharbi'],
-  media: ['Mariem Mansour', 'Aziz Trabelsi'],
-  sport: ['Rayan Ben Amor', 'Inès Bouaziz'],
-  green: ['Nour Guesmi', 'Mehdi Chaabane'],
-  art: ['Asma Ayadi', 'Amine Jelassi'],
-  innovation: ['Sami Khemiri', 'Eya Ferjani'],
+  tech: ['Mohamed Yassine Mansour', 'Mahdi Maati', 'Ahmed El Behi'],
+  media: ['Mohamed Amine Trabelsi', 'Rami Mabrouk', 'Mohamed Batti'],
+  sport: ['Karim Mansour', 'Fedi Jelassi'],
+  cybersecurity: ['Mohamed Kchaou', 'Salem Essid'],
+  innovation: ['Ameni Kharrat', 'Yassmine Sellami'],
+  ieee: ['Mohamed Jeljli', 'Mohamed Amine Messai'],
 }
 
 export function extendCommunity(db) {
@@ -110,7 +110,7 @@ export function seedOfficers(db) {
         club.id,
         i,
         name,
-        i === 0 ? 'Chair' : 'Vice Chair',
+        i === 0 ? 'Chair' : i === 1 ? 'Vice Chair' : 'Secretary',
         club.theme + (i === 0 ? '-chair' : '-vice'),
       ),
     )

@@ -12,8 +12,7 @@
     "dev:server": "node --watch server/index.js",
     "build": "vite build --config client/vite.config.js && node scripts/build-release.mjs",
     "start": "node release/server.mjs",
-    "test": "node --test test/api.test.js test/community.test.js",
-    "test:ui": "npm run build && node test/ui.mjs",
+    "test": "node --test test/*.test.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "mailbox": "node scripts/mailbox.mjs"
@@ -31,7 +30,6 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
     "esbuild": "0.28.2",
-    "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "vite": "^7.0.0"
   }
